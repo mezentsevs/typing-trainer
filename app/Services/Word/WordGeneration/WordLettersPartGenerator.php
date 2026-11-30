@@ -25,17 +25,12 @@ class WordLettersPartGenerator
                 $newChars = $charSets['newAlphanumerics'];
             }
 
-            $useNumber = !empty($charSets['availableNumbers']) && RandomHelper::rollChance(WordCharDataProvider::NUMBER_CHANCE);
+            $useNumber = !empty($charSets['availableNumbers'])
+                && RandomHelper::rollChance(WordCharDataProvider::NUMBER_CHANCE);
 
             $result .= $useNumber
-                ? $this->wordCharSelector->select(
-                    $charSets['availableNumbers'],
-                    $charSets['newNumbers'],
-                )
-                : $this->wordCharSelector->select(
-                    $availableChars,
-                    $newChars,
-                );
+                ? $this->wordCharSelector->select($charSets['availableNumbers'], $charSets['newNumbers'])
+                : $this->wordCharSelector->select($availableChars, $newChars);
         }
 
         return $result;
