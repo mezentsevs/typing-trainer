@@ -11,8 +11,8 @@ trait WithAuthAssertions
     protected function assertRegistrationSuccess(): static
     {
         $this->assertStatusWithJsonStructure(201, [
-            'token',
             'user' => self::REGISTER_RESPONSE_USER_JSON_STRUCTURE,
+            'token',
         ]);
 
         return $this;
@@ -21,8 +21,8 @@ trait WithAuthAssertions
     protected function assertLoginSuccess(): static
     {
         $this->assertStatusWithJsonStructure(200, [
-            'token',
             'user' => self::LOGIN_RESPONSE_USER_JSON_STRUCTURE,
+            'token',
         ]);
 
         return $this;
