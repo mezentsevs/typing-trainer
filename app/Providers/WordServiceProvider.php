@@ -8,7 +8,7 @@ use App\Services\Word\WordGeneration\WordCharSelector;
 use App\Services\Word\WordGeneration\WordCharSetsInitializer;
 use App\Services\Word\WordGeneration\WordGenerationOrchestrator;
 use App\Services\Word\WordGeneration\WordLettersPartGenerator;
-use App\Services\Word\WordGeneration\WordSpecialCharsAppender;
+use App\Services\Word\WordGeneration\WordSpecialCharsAttacher;
 use App\Services\Word\WordService;
 use Illuminate\Support\ServiceProvider;
 
@@ -24,7 +24,7 @@ class WordServiceProvider extends ServiceProvider
             return new WordGenerationOrchestrator(
                 $app->make(WordCharSetsInitializer::class),
                 $app->make(WordLettersPartGenerator::class),
-                $app->make(WordSpecialCharsAppender::class),
+                $app->make(WordSpecialCharsAttacher::class),
             );
         });
 
@@ -36,8 +36,8 @@ class WordServiceProvider extends ServiceProvider
             return new WordLettersPartGenerator($app->make(WordCharSelector::class));
         });
 
-        $this->app->bind(WordSpecialCharsAppender::class, function ($app) {
-            return new WordSpecialCharsAppender(
+        $this->app->bind(WordSpecialCharsAttacher::class, function ($app) {
+            return new WordSpecialCharsAttacher(
                 $app->make(WordCharDataProvider::class),
                 $app->make(LanguageRegistry::class),
             );

@@ -5,7 +5,7 @@ namespace App\Services\Word\WordGeneration;
 use App\Helpers\RandomHelper;
 use App\Languages\Registry\LanguageRegistry;
 
-class WordSpecialCharsAppender
+class WordSpecialCharsAttacher
 {
     public function __construct(
         private WordCharDataProvider $wordCharDataProvider,
@@ -13,7 +13,7 @@ class WordSpecialCharsAppender
     ) {
     }
 
-    public function addSpecialChars(string $lettersPart, array $availableChars, string $language): string
+    public function attach(string $lettersPart, array $availableChars, string $language): string
     {
         if (empty($lettersPart)) {
             return '';

@@ -9,7 +9,7 @@ class WordGenerationOrchestrator
     public function __construct(
         private WordCharSetsInitializer $wordCharSetsInitializer,
         private WordLettersPartGenerator $wordLettersPartGenerator,
-        private WordSpecialCharsAppender $wordSpecialCharsAppender,
+        private WordSpecialCharsAttacher $wordSpecialCharsAttacher,
     ) {
     }
 
@@ -28,6 +28,6 @@ class WordGenerationOrchestrator
 
         $lettersPart = $this->wordLettersPartGenerator->generate($charSets, $lettersPartLength);
 
-        return $this->wordSpecialCharsAppender->addSpecialChars($lettersPart, $availableChars, $language);
+        return $this->wordSpecialCharsAttacher->attach($lettersPart, $availableChars, $language);
     }
 }
