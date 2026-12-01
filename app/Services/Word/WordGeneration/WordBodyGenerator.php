@@ -12,13 +12,13 @@ class WordBodyGenerator
 
     public function generate(array $charSets, int $length): string
     {
-        $letterAlternationSets = $this->getLetterAlternationSets($charSets);
+        $alternations = $this->getLetterAlternationSets($charSets);
         $result = '';
 
         for ($i = 0; $i < $length; $i++) {
             $position = $i % 2 ? 'odd' : 'even';
-            $availableChars = $letterAlternationSets[$position]['available'];
-            $newChars = $letterAlternationSets[$position]['new'];
+            $availableChars = $alternations[$position]['available'];
+            $newChars = $alternations[$position]['new'];
 
             if (empty($availableChars)) {
                 $availableChars = $charSets['availableAlphanumerics'];
