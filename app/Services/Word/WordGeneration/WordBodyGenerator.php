@@ -26,7 +26,7 @@ class WordBodyGenerator
             }
 
             $useNumber = !empty($charSets['availableNumbers'])
-                && RandomHelper::rollChance(WordCharDataProvider::NUMBER_CHANCE);
+                && RandomHelper::rollChance(WordDataProvider::NUMBER_CHANCE);
 
             $result .= $useNumber
                 ? $this->wordCharSelector->select($charSets['availableNumbers'], $charSets['newNumbers'])

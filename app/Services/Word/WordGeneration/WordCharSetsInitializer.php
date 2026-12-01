@@ -6,7 +6,7 @@ use App\Helpers\CharHelper;
 
 class WordCharSetsInitializer
 {
-    public function __construct(private WordCharDataProvider $wordCharDataProvider)
+    public function __construct(private WordDataProvider $wordDataProvider)
     {
     }
 
@@ -15,11 +15,11 @@ class WordCharSetsInitializer
         $availableAlphanumerics = array_filter($availableChars, [CharHelper::class, 'isAlphanumeric']);
         $newAlphanumerics = array_filter($newChars, [CharHelper::class, 'isAlphanumeric']);
 
-        $allVowels = $this->wordCharDataProvider->getVowels($language);
+        $allVowels = $this->wordDataProvider->getVowels($language);
         $availableVowels = array_intersect($allVowels, $availableAlphanumerics);
         $newVowels = array_intersect($allVowels, $newAlphanumerics);
 
-        $allConsonants = $this->wordCharDataProvider->getConsonants($language);
+        $allConsonants = $this->wordDataProvider->getConsonants($language);
         $availableConsonants = array_intersect($allConsonants, $availableAlphanumerics);
         $newConsonants = array_intersect($allConsonants, $newAlphanumerics);
 

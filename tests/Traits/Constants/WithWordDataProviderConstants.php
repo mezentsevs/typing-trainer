@@ -2,7 +2,7 @@
 
 namespace Tests\Traits\Constants;
 
-trait WithWordCharDataProviderConstants
+trait WithWordDataProviderConstants
 {
     protected const int EXPECTED_MAX_BODY_LENGTH = 8;
     protected const int EXPECTED_MIN_BODY_LENGTH = 3;

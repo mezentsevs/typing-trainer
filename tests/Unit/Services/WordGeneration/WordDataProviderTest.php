@@ -3,36 +3,36 @@
 namespace Tests\Unit\Services\WordGeneration;
 
 use App\Languages\Registry\LanguageRegistry;
-use App\Services\Word\WordGeneration\WordCharDataProvider;
+use App\Services\Word\WordGeneration\WordDataProvider;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use Tests\Providers\CommonDataProvider;
 use Tests\TestCase;
 use Tests\Traits\Assertions\WithCharacterAssertions;
 use Tests\Traits\Constants\WithLanguageRegistryConstants;
-use Tests\Traits\Constants\WithWordCharDataProviderConstants;
+use Tests\Traits\Constants\WithWordDataProviderConstants;
 use Tests\Traits\WithCharacter;
 
-class WordCharDataProviderTest extends TestCase
+class WordDataProviderTest extends TestCase
 {
     use WithCharacter,
         WithCharacterAssertions,
         WithLanguageRegistryConstants,
-        WithWordCharDataProviderConstants;
+        WithWordDataProviderConstants;
 
-    private WordCharDataProvider $provider;
+    private WordDataProvider $provider;
     private LanguageRegistry $languageRegistry;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        $this->provider = app(WordCharDataProvider::class);
+        $this->provider = app(WordDataProvider::class);
         $this->languageRegistry = app(LanguageRegistry::class);
     }
 
     public function testPairedConstantHasValidStructure(): void
     {
-        $paired = WordCharDataProvider::PAIRED;
+        $paired = WordDataProvider::PAIRED;
 
         $this->assertIsArray($paired);
         $this->assertNotEmpty($paired);
@@ -46,20 +46,20 @@ class WordCharDataProviderTest extends TestCase
     public function testPairedConstantHasUniqueValues(): void
     {
         $this->assertUniqueCharacters(
-            array_values(WordCharDataProvider::PAIRED),
+            array_values(WordDataProvider::PAIRED),
             'Constant PAIRED should be unique.',
         );
     }
 
     public function testPunctuationConstantHasValidStructure(): void
     {
-        $this->assertArrayOfSingleCharacterStrings(WordCharDataProvider::PUNCTUATION);
+        $this->assertArrayOfSingleCharacterStrings(WordDataProvider::PUNCTUATION);
     }
 
     public function testPunctuationConstantHasUniqueValues(): void
     {
         $this->assertUniqueCharacters(
-            WordCharDataProvider::PUNCTUATION,
+            WordDataProvider::PUNCTUATION,
             'Constant PUNCTUATION should be unique.',
         );
     }
@@ -75,7 +75,7 @@ class WordCharDataProviderTest extends TestCase
         ];
 
         foreach ($constants as $name => $expectedValue) {
-            $actualValue = constant(WordCharDataProvider::class . "::{$name}");
+            $actualValue = constant(WordDataProvider::class . "::{$name}");
 
             $this->assertEquals(
                 $expectedValue,
@@ -197,7 +197,7 @@ class WordCharDataProviderTest extends TestCase
     #[DataProviderExternal(CommonDataProvider::class, 'provideSupportedLanguages')]
     public function testIsPunctuation(string $language): void
     {
-        $punctuation = WordCharDataProvider::PUNCTUATION;
+        $punctuation = WordDataProvider::PUNCTUATION;
 
         foreach ($punctuation as $char) {
             $this->assertTrue(

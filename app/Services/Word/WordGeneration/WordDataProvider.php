@@ -4,7 +4,7 @@ namespace App\Services\Word\WordGeneration;
 
 use App\Languages\Registry\LanguageRegistry;
 
-class WordCharDataProvider
+class WordDataProvider
 {
     public const array PAIRED = ['(' => ')', '[' => ']', '{' => '}', '<' => '>', '"' => '"', "'" => "'", '`' => '`'];
     public const array PUNCTUATION = [',', '.', ';', ':', '!', '?'];

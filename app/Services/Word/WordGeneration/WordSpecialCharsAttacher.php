@@ -8,7 +8,7 @@ use App\Languages\Registry\LanguageRegistry;
 class WordSpecialCharsAttacher
 {
     public function __construct(
-        private WordCharDataProvider $wordCharDataProvider,
+        private WordDataProvider $wordDataProvider,
         private LanguageRegistry $languageRegistry,
     ) {
     }
@@ -63,8 +63,8 @@ class WordSpecialCharsAttacher
     private function getSingleSpecialChars(array $availableSpecialChars): array
     {
         $pairedSymbolChars = array_merge(
-            array_keys(WordCharDataProvider::PAIRED),
-            array_values(WordCharDataProvider::PAIRED),
+            array_keys(WordDataProvider::PAIRED),
+            array_values(WordDataProvider::PAIRED),
         );
 
         return array_diff($availableSpecialChars, $pairedSymbolChars);
@@ -73,12 +73,12 @@ class WordSpecialCharsAttacher
     private function getAvailableOpeningPairedChars(array $availableSpecialChars): array
     {
         $availableOpeningPairedChars = array_intersect(
-            array_keys(WordCharDataProvider::PAIRED),
+            array_keys(WordDataProvider::PAIRED),
             $availableSpecialChars,
         );
 
         return array_filter($availableOpeningPairedChars, function ($openingChar) use ($availableSpecialChars) {
-            return in_array(WordCharDataProvider::PAIRED[$openingChar], $availableSpecialChars, true);
+            return in_array(WordDataProvider::PAIRED[$openingChar], $availableSpecialChars, true);
         });
     }
 
@@ -87,7 +87,7 @@ class WordSpecialCharsAttacher
         $singleSpecialChars = $this->getSingleSpecialChars($availableSpecialChars);
         $specialChar = $singleSpecialChars[array_rand($singleSpecialChars)];
 
-        if ($this->wordCharDataProvider->isPunctuation($specialChar)) {
+        if ($this->wordDataProvider->isPunctuation($specialChar)) {
             return $body . $specialChar;
         }
 
@@ -98,7 +98,7 @@ class WordSpecialCharsAttacher
     {
         $availableOpeningPairedChars = $this->getAvailableOpeningPairedChars($availableSpecialChars);
         $openingChar = $availableOpeningPairedChars[array_rand($availableOpeningPairedChars)];
-        $closingChar = WordCharDataProvider::PAIRED[$openingChar];
+        $closingChar = WordDataProvider::PAIRED[$openingChar];
 
         return $openingChar . $body . $closingChar;
     }

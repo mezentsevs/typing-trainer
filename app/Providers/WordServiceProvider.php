@@ -4,9 +4,9 @@ namespace App\Providers;
 
 use App\Languages\Registry\LanguageRegistry;
 use App\Services\Word\WordGeneration\WordBodyGenerator;
-use App\Services\Word\WordGeneration\WordCharDataProvider;
 use App\Services\Word\WordGeneration\WordCharSelector;
 use App\Services\Word\WordGeneration\WordCharSetsInitializer;
+use App\Services\Word\WordGeneration\WordDataProvider;
 use App\Services\Word\WordGeneration\WordGenerationOrchestrator;
 use App\Services\Word\WordGeneration\WordSpecialCharsAttacher;
 use App\Services\Word\WordService;
@@ -29,7 +29,7 @@ class WordServiceProvider extends ServiceProvider
         });
 
         $this->app->bind(WordCharSetsInitializer::class, function ($app) {
-            return new WordCharSetsInitializer($app->make(WordCharDataProvider::class));
+            return new WordCharSetsInitializer($app->make(WordDataProvider::class));
         });
 
         $this->app->bind(WordBodyGenerator::class, function ($app) {
@@ -38,7 +38,7 @@ class WordServiceProvider extends ServiceProvider
 
         $this->app->bind(WordSpecialCharsAttacher::class, function ($app) {
             return new WordSpecialCharsAttacher(
-                $app->make(WordCharDataProvider::class),
+                $app->make(WordDataProvider::class),
                 $app->make(LanguageRegistry::class),
             );
         });

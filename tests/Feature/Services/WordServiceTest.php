@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Services;
 
-use App\Services\Word\WordGeneration\WordCharDataProvider;
+use App\Services\Word\WordGeneration\WordDataProvider as AppWordDataProvider;
 use App\Services\Word\WordService;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use Tests\Providers\WordDataProvider;
@@ -29,12 +29,12 @@ class WordServiceTest extends TestCase
         $this->assertIsString($word);
         $this->assertNotEmpty($word);
         $this->assertGreaterThanOrEqual(
-            WordCharDataProvider::MIN_BODY_LENGTH,
+            AppWordDataProvider::MIN_BODY_LENGTH,
             $wordLength,
             "Word '{$word}' in language {$data['language']} is too short.",
         );
         $this->assertLessThanOrEqual(
-            WordCharDataProvider::MAX_BODY_LENGTH + self::MAX_EXTRA_SPECIAL_CHARS_COUNT,
+            AppWordDataProvider::MAX_BODY_LENGTH + self::MAX_EXTRA_SPECIAL_CHARS_COUNT,
             $wordLength,
             "Word '{$word}' in language {$data['language']} is too long.",
         );

@@ -2,7 +2,7 @@
 
 namespace Tests\Providers\Languages\Word\Contracts;
 
-use App\Services\Word\WordGeneration\WordCharDataProvider;
+use App\Services\Word\WordGeneration\WordDataProvider;
 
 abstract class LanguageWordDataProvider
 {
@@ -53,7 +53,7 @@ abstract class LanguageWordDataProvider
         $specials = $this->getSpecials();
         $pairedBaseChar = $this->getPairedBaseChar();
 
-        foreach (WordCharDataProvider::PAIRED as $openingChar => $closingChar) {
+        foreach (WordDataProvider::PAIRED as $openingChar => $closingChar) {
             if (in_array($openingChar, $specials, true) &&
                 in_array($closingChar, $specials, true)) {
                 $chars = [$pairedBaseChar, $openingChar, $closingChar];
