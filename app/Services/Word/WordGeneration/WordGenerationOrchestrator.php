@@ -8,7 +8,7 @@ class WordGenerationOrchestrator
 {
     public function __construct(
         private WordCharSetsInitializer $wordCharSetsInitializer,
-        private WordLettersPartGenerator $wordLettersPartGenerator,
+        private WordBodyGenerator $wordBodyGenerator,
         private WordSpecialCharsAttacher $wordSpecialCharsAttacher,
     ) {
     }
@@ -21,13 +21,13 @@ class WordGenerationOrchestrator
             return '';
         }
 
-        $lettersPartLength = RandomHelper::rollRange(
-            WordCharDataProvider::MIN_LETTERS_PART_LENGTH,
-            WordCharDataProvider::MAX_LETTERS_PART_LENGTH,
+        $length = RandomHelper::rollRange(
+            WordCharDataProvider::MIN_BODY_LENGTH,
+            WordCharDataProvider::MAX_BODY_LENGTH,
         );
 
-        $lettersPart = $this->wordLettersPartGenerator->generate($charSets, $lettersPartLength);
+        $body = $this->wordBodyGenerator->generate($charSets, $length);
 
-        return $this->wordSpecialCharsAttacher->attach($lettersPart, $availableChars, $language);
+        return $this->wordSpecialCharsAttacher->attach($body, $availableChars, $language);
     }
 }

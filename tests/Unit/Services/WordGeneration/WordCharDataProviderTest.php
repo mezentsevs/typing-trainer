@@ -67,8 +67,8 @@ class WordCharDataProviderTest extends TestCase
     public function testScalarConstantsHaveExpectedValues(): void
     {
         $constants = [
-            'MAX_LETTERS_PART_LENGTH' => self::EXPECTED_MAX_LETTERS_PART_LENGTH,
-            'MIN_LETTERS_PART_LENGTH' => self::EXPECTED_MIN_LETTERS_PART_LENGTH,
+            'MAX_BODY_LENGTH' => self::EXPECTED_MAX_BODY_LENGTH,
+            'MIN_BODY_LENGTH' => self::EXPECTED_MIN_BODY_LENGTH,
 
             'NEW_CHAR_CHANCE' => self::EXPECTED_NEW_CHAR_CHANCE,
             'NUMBER_CHANCE' => self::EXPECTED_NUMBER_CHANCE,

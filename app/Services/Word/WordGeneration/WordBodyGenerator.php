@@ -4,18 +4,18 @@ namespace App\Services\Word\WordGeneration;
 
 use App\Helpers\RandomHelper;
 
-class WordLettersPartGenerator
+class WordBodyGenerator
 {
     public function __construct(private WordCharSelector $wordCharSelector)
     {
     }
 
-    public function generate(array $charSets, int $lettersPartLength): string
+    public function generate(array $charSets, int $length): string
     {
         $letterAlternationSets = $this->getLetterAlternationSets($charSets);
         $result = '';
 
-        for ($i = 0; $i < $lettersPartLength; $i++) {
+        for ($i = 0; $i < $length; $i++) {
             $position = $i % 2 ? 'odd' : 'even';
             $availableChars = $letterAlternationSets[$position]['available'];
             $newChars = $letterAlternationSets[$position]['new'];

@@ -9,8 +9,8 @@ class WordCharDataProvider
     public const array PAIRED = ['(' => ')', '[' => ']', '{' => '}', '<' => '>', '"' => '"', "'" => "'", '`' => '`'];
     public const array PUNCTUATION = [',', '.', ';', ':', '!', '?'];
 
-    public const int MAX_LETTERS_PART_LENGTH = 8;
-    public const int MIN_LETTERS_PART_LENGTH = 3;
+    public const int MAX_BODY_LENGTH = 8;
+    public const int MIN_BODY_LENGTH = 3;
 
     public const int NEW_CHAR_CHANCE = 70;
     public const int NUMBER_CHANCE = 30;

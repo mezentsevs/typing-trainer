@@ -13,9 +13,9 @@ class WordSpecialCharsAttacher
     ) {
     }
 
-    public function attach(string $lettersPart, array $availableChars, string $language): string
+    public function attach(string $body, array $availableChars, string $language): string
     {
-        if (empty($lettersPart)) {
+        if (empty($body)) {
             return '';
         }
 
@@ -23,14 +23,14 @@ class WordSpecialCharsAttacher
         $specialCharType = $this->determineSpecialCharType($availableSpecialChars);
 
         if ($specialCharType === 'none') {
-            return $lettersPart;
+            return $body;
         }
 
         if ($specialCharType === 'single') {
-            return $this->addSingleSpecialChar($lettersPart, $availableSpecialChars);
+            return $this->addSingleSpecialChar($body, $availableSpecialChars);
         }
 
-        return $this->addPairedSpecialChars($lettersPart, $availableSpecialChars);
+        return $this->addPairedSpecialChars($body, $availableSpecialChars);
     }
 
     private function filterSpecialChars(array $availableChars, string $language): array
@@ -82,26 +82,24 @@ class WordSpecialCharsAttacher
         });
     }
 
-    private function addSingleSpecialChar(string $lettersPart, array $availableSpecialChars): string
+    private function addSingleSpecialChar(string $body, array $availableSpecialChars): string
     {
         $singleSpecialChars = $this->getSingleSpecialChars($availableSpecialChars);
         $specialChar = $singleSpecialChars[array_rand($singleSpecialChars)];
 
         if ($this->wordCharDataProvider->isPunctuation($specialChar)) {
-            return $lettersPart . $specialChar;
+            return $body . $specialChar;
         }
 
-        $isPrepend = RandomHelper::flipCoin();
-
-        return $isPrepend ? $specialChar . $lettersPart : $lettersPart . $specialChar;
+        return RandomHelper::flipCoin() ? $specialChar . $body : $body . $specialChar;
     }
 
-    private function addPairedSpecialChars(string $lettersPart, array $availableSpecialChars): string
+    private function addPairedSpecialChars(string $body, array $availableSpecialChars): string
     {
         $availableOpeningPairedChars = $this->getAvailableOpeningPairedChars($availableSpecialChars);
         $openingChar = $availableOpeningPairedChars[array_rand($availableOpeningPairedChars)];
         $closingChar = WordCharDataProvider::PAIRED[$openingChar];
 
-        return $openingChar . $lettersPart . $closingChar;
+        return $openingChar . $body . $closingChar;
     }
 }

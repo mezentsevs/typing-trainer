@@ -29,12 +29,12 @@ class WordServiceTest extends TestCase
         $this->assertIsString($word);
         $this->assertNotEmpty($word);
         $this->assertGreaterThanOrEqual(
-            WordCharDataProvider::MIN_LETTERS_PART_LENGTH,
+            WordCharDataProvider::MIN_BODY_LENGTH,
             $wordLength,
             "Word '{$word}' in language {$data['language']} is too short.",
         );
         $this->assertLessThanOrEqual(
-            WordCharDataProvider::MAX_LETTERS_PART_LENGTH + self::MAX_EXTRA_SPECIAL_CHARS_COUNT,
+            WordCharDataProvider::MAX_BODY_LENGTH + self::MAX_EXTRA_SPECIAL_CHARS_COUNT,
             $wordLength,
             "Word '{$word}' in language {$data['language']} is too long.",
         );
