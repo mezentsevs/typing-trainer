@@ -31,11 +31,9 @@ class WordSpecialCharsAttacher
 
     private function getAvailableSpecials(string $language, array $availableChars): array
     {
-        $allowedSpecialChars = $this->languageRegistry->get($language)?->getSpecials() ?? [];
+        $allowed = $this->languageRegistry->get($language)?->getSpecials() ?? [];
 
-        return array_filter($availableChars, function ($char) use ($allowedSpecialChars) {
-            return in_array($char, $allowedSpecialChars, true);
-        });
+        return array_intersect($availableChars, $allowed);
     }
 
     private function getSpecialCharType(array $availableSpecials): string
