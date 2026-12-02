@@ -7,7 +7,7 @@ use Tests\Providers\Languages\Lesson\Contracts\LanguageLessonDataProvider;
 
 class EnLessonDataProvider extends LanguageLessonDataProvider
 {
-    protected const string LANGUAGE_CODE = EnLanguage::CODE;
+    protected const string LANGUAGE_CLASS = EnLanguage::class;
 
     protected const string CHARS = 'asdfghjkl;\'qwertyuiop[]\\zxcvbnm,./ASDFGHJKL:"QWERTYUIOP{}|ZXCVBNM<>?`1234567890-=~!@#$%^&*()_+';
 

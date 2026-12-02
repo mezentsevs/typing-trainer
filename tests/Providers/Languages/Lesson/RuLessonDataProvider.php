@@ -7,7 +7,7 @@ use Tests\Providers\Languages\Lesson\Contracts\LanguageLessonDataProvider;
 
 class RuLessonDataProvider extends LanguageLessonDataProvider
 {
-    protected const string LANGUAGE_CODE = RuLanguage::CODE;
+    protected const string LANGUAGE_CLASS = RuLanguage::class;
 
     protected const string CHARS = 'фывапролджэйцукенгшщзхъ\\ячсмитьбю.ФЫВАПРОЛДЖЭЙЦУКЕНГШЩЗХЪ/ЯЧСМИТЬБЮ,ё1234567890-=Ё!"№;%:?*()_+';
 

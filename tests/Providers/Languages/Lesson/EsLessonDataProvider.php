@@ -7,7 +7,7 @@ use Tests\Providers\Languages\Lesson\Contracts\LanguageLessonDataProvider;
 
 class EsLessonDataProvider extends LanguageLessonDataProvider
 {
-    protected const string LANGUAGE_CODE = EsLanguage::CODE;
+    protected const string LANGUAGE_CLASS = EsLanguage::class;
 
     protected const string CHARS = 'asdfghjklñqwertyuiop+<zxcvbnm,.-áéíóúüASDFGHJKLÑQWERTYUIOP*>ZXCVBNM;:_ÁÉÍÓÚÜº1234567890\'¡ª!"·$%&/()=?¿\\|@#~€¬[]{}àèìòùỳâêîôûŷäëïöÿýÀÈÌÒÙỲÂÊÎÔÛŶÄËÏÖŸÝ';
 

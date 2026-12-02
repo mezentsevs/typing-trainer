@@ -7,7 +7,7 @@ use Tests\Providers\Languages\Lesson\Contracts\LanguageLessonDataProvider;
 
 class PtLessonDataProvider extends LanguageLessonDataProvider
 {
-    protected const string LANGUAGE_CODE = PtLanguage::CODE;
+    protected const string LANGUAGE_CLASS = PtLanguage::class;
 
     protected const string CHARS = 'asdfghjklçºqwertyuiop+<zxcvbnm,.-áéíóúâêôãõASDFGHJKLÇªQWERTYUIOP*>ZXCVBNM;:_ÁÉÍÓÚÂÊÔÃÕ\\1234567890\'«|!"#$%&/()=?»¬@£§¢‡{[]}€©®™àÀ';
 

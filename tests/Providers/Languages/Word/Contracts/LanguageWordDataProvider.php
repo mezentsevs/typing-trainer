@@ -6,16 +6,19 @@ use App\Services\Word\WordGeneration\WordDataProvider;
 
 abstract class LanguageWordDataProvider
 {
-    protected const string LANGUAGE_CODE = '';
+    protected const string LANGUAGE_CLASS = '';
     protected const array AVAILABLE_CHARS = [];
     protected const array NEW_CHARS = [];
     protected const string PAIRED_BASE_CHAR = '';
 
-    abstract protected function getSpecials(): array;
+    protected function getSpecials(): array
+    {
+        return new (static::LANGUAGE_CLASS)()->getSpecials();
+    }
 
     protected function getLanguageCode(): string
     {
-        return static::LANGUAGE_CODE;
+        return static::LANGUAGE_CLASS::CODE;
     }
 
     protected function getAvailableChars(): array

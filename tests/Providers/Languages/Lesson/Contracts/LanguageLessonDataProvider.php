@@ -4,13 +4,13 @@ namespace Tests\Providers\Languages\Lesson\Contracts;
 
 abstract class LanguageLessonDataProvider
 {
-    protected const string LANGUAGE_CODE = '';
+    protected const string LANGUAGE_CLASS = '';
     protected const string CHARS = '';
     protected const array NEW_CHARS_SEQUENCE = [];
 
     protected function getLanguageCode(): string
     {
-        return static::LANGUAGE_CODE;
+        return static::LANGUAGE_CLASS::CODE;
     }
 
     protected function getChars(): string

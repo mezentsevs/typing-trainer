@@ -7,16 +7,11 @@ use Tests\Providers\Languages\Word\Contracts\LanguageWordDataProvider;
 
 class DeWordDataProvider extends LanguageWordDataProvider
 {
-    protected const string LANGUAGE_CODE = DeLanguage::CODE;
+    protected const string LANGUAGE_CLASS = DeLanguage::class;
 
     protected const array AVAILABLE_CHARS = ['a', 'b', 'c', 'd', 'e', 'ö', 'ü', 'ß', '1', '2', '!', '?'];
 
     protected const array NEW_CHARS = ['a', 'b', 'ö'];
 
     protected const string PAIRED_BASE_CHAR = 'a';
-
-    protected function getSpecials(): array
-    {
-        return new DeLanguage()->getSpecials();
-    }
 }

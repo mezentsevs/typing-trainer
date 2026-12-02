@@ -6,10 +6,5 @@ use App\Languages\IdLanguage;
 
 class IdWordDataProvider extends EnWordDataProvider
 {
-    protected const string LANGUAGE_CODE = IdLanguage::CODE;
-
-    protected function getSpecials(): array
-    {
-        return new IdLanguage()->getSpecials();
-    }
+    protected const string LANGUAGE_CLASS = IdLanguage::class;
 }

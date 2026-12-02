@@ -7,7 +7,7 @@ use Tests\Providers\Languages\Lesson\Contracts\LanguageLessonDataProvider;
 
 class DeLessonDataProvider extends LanguageLessonDataProvider
 {
-    protected const string LANGUAGE_CODE = DeLanguage::CODE;
+    protected const string LANGUAGE_CLASS = DeLanguage::class;
 
     protected const string CHARS = 'asdfghjklöä#qwertzuiopü+<yxcvbnmß,.-ASDFGHJKLÖÄQWERTZUIOPÜ>YXCVBNMẞ1234567890!"§$%&/()=?°²³{[]}~|@€µ\\*;:_\'âêîôûáéíóúýàèìòùÂÊÎÔÛÁÉÍÓÚÝÀÈÌÒÙ';
 

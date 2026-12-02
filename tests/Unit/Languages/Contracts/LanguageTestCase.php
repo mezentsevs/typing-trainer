@@ -28,7 +28,7 @@ abstract class LanguageTestCase extends TestCase
 
     protected function getExpectedCode(): string
     {
-        return (static::LANGUAGE_CLASS)::CODE;
+        return static::LANGUAGE_CLASS::CODE;
     }
 
     public function testGetCodeReturnsExpectedCode(): void
