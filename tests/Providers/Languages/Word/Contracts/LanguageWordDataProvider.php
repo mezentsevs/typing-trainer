@@ -11,14 +11,14 @@ abstract class LanguageWordDataProvider
     protected const array NEW_CHARS = [];
     protected const string PAIRED_BASE_CHAR = '';
 
-    protected function getSpecials(): array
-    {
-        return new (static::LANGUAGE_CLASS)()->getSpecials();
-    }
-
     protected function getLanguageCode(): string
     {
         return static::LANGUAGE_CLASS::CODE;
+    }
+
+    protected function getSpecials(): array
+    {
+        return new (static::LANGUAGE_CLASS)()->getSpecials();
     }
 
     protected function getAvailableChars(): array
