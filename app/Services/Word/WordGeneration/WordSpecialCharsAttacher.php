@@ -19,18 +19,14 @@ class WordSpecialCharsAttacher
             return '';
         }
 
-        $availableSpecialChars = $this->getAvailableSpecials($language, $availableChars);
-        $specialCharType = $this->getSpecialCharType($availableSpecialChars);
+        $available = $this->getAvailableSpecials($language, $availableChars);
+        $type = $this->getSpecialCharType($available);
 
-        if ($specialCharType === 'none') {
-            return $body;
-        }
-
-        if ($specialCharType === 'single') {
-            return $this->addSingleSpecial($body, $availableSpecialChars);
-        }
-
-        return $this->addPairedSpecials($body, $availableSpecialChars);
+        return match ($type) {
+            'none' => $body,
+            'single' => $this->addSingleSpecial($body, $available),
+            'paired' => $this->addPairedSpecials($body, $available),
+        };
     }
 
     private function getAvailableSpecials(string $language, array $availableChars): array
