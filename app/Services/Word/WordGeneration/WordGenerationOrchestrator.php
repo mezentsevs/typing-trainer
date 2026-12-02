@@ -24,6 +24,6 @@ class WordGenerationOrchestrator
         $length = RandomHelper::rollRange(WordDataProvider::MIN_BODY_LENGTH, WordDataProvider::MAX_BODY_LENGTH);
         $body = $this->wordBodyGenerator->generate($charSets, $length);
 
-        return $this->wordSpecialCharsAttacher->attach($body, $availableChars, $language);
+        return $this->wordSpecialCharsAttacher->attach($language, $availableChars, $body);
     }
 }
