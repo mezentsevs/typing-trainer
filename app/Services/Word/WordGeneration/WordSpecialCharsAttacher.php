@@ -19,21 +19,21 @@ class WordSpecialCharsAttacher
             return '';
         }
 
-        $availableSpecialChars = $this->filterSpecialChars($availableChars, $language);
-        $specialCharType = $this->determineSpecialCharType($availableSpecialChars);
+        $availableSpecialChars = $this->getAvailableSpecials($availableChars, $language);
+        $specialCharType = $this->getSpecialCharType($availableSpecialChars);
 
         if ($specialCharType === 'none') {
             return $body;
         }
 
         if ($specialCharType === 'single') {
-            return $this->addSingleSpecialChar($body, $availableSpecialChars);
+            return $this->addSingleSpecial($body, $availableSpecialChars);
         }
 
-        return $this->addPairedSpecialChars($body, $availableSpecialChars);
+        return $this->addPairedSpecials($body, $availableSpecialChars);
     }
 
-    private function filterSpecialChars(array $availableChars, string $language): array
+    private function getAvailableSpecials(array $availableChars, string $language): array
     {
         $allowedSpecialChars = $this->languageRegistry->get($language)?->getSpecials() ?? [];
 
@@ -42,10 +42,10 @@ class WordSpecialCharsAttacher
         });
     }
 
-    private function determineSpecialCharType(array $availableSpecialChars): string
+    private function getSpecialCharType(array $availableSpecialChars): string
     {
-        $singleSpecialChars = $this->getSingleSpecialChars($availableSpecialChars);
-        $availableOpeningPairedChars = $this->getAvailableOpeningPairedChars($availableSpecialChars);
+        $singleSpecialChars = $this->getAvailableSingleSpecials($availableSpecialChars);
+        $availableOpeningPairedChars = $this->getAvailableOpeningPairedSpecials($availableSpecialChars);
 
         $totalOptions = ['none'];
 
@@ -60,7 +60,7 @@ class WordSpecialCharsAttacher
         return $totalOptions[array_rand($totalOptions)];
     }
 
-    private function getSingleSpecialChars(array $availableSpecialChars): array
+    private function getAvailableSingleSpecials(array $availableSpecialChars): array
     {
         $pairedSymbolChars = array_merge(
             array_keys(WordDataProvider::PAIRED),
@@ -70,7 +70,7 @@ class WordSpecialCharsAttacher
         return array_diff($availableSpecialChars, $pairedSymbolChars);
     }
 
-    private function getAvailableOpeningPairedChars(array $availableSpecialChars): array
+    private function getAvailableOpeningPairedSpecials(array $availableSpecialChars): array
     {
         $availableOpeningPairedChars = array_intersect(
             array_keys(WordDataProvider::PAIRED),
@@ -82,9 +82,9 @@ class WordSpecialCharsAttacher
         });
     }
 
-    private function addSingleSpecialChar(string $body, array $availableSpecialChars): string
+    private function addSingleSpecial(string $body, array $availableSpecialChars): string
     {
-        $singleSpecialChars = $this->getSingleSpecialChars($availableSpecialChars);
+        $singleSpecialChars = $this->getAvailableSingleSpecials($availableSpecialChars);
         $specialChar = $singleSpecialChars[array_rand($singleSpecialChars)];
 
         if ($this->wordDataProvider->isPunctuation($specialChar)) {
@@ -94,9 +94,9 @@ class WordSpecialCharsAttacher
         return RandomHelper::flipCoin() ? $specialChar . $body : $body . $specialChar;
     }
 
-    private function addPairedSpecialChars(string $body, array $availableSpecialChars): string
+    private function addPairedSpecials(string $body, array $availableSpecialChars): string
     {
-        $availableOpeningPairedChars = $this->getAvailableOpeningPairedChars($availableSpecialChars);
+        $availableOpeningPairedChars = $this->getAvailableOpeningPairedSpecials($availableSpecialChars);
         $openingChar = $availableOpeningPairedChars[array_rand($availableOpeningPairedChars)];
         $closingChar = WordDataProvider::PAIRED[$openingChar];
 
