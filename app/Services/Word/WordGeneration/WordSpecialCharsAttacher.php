@@ -88,10 +88,10 @@ class WordSpecialCharsAttacher
 
     private function addPairedSpecials(string $body, array $availableSpecials): string
     {
-        $availableOpeningPairedChars = $this->getAvailableOpeningPairedSpecials($availableSpecials);
-        $openingChar = $availableOpeningPairedChars[array_rand($availableOpeningPairedChars)];
-        $closingChar = WordDataProvider::PAIRED[$openingChar];
+        $availableOpening = $this->getAvailableOpeningPairedSpecials($availableSpecials);
+        $opening = $availableOpening[array_rand($availableOpening)];
+        $closing = WordDataProvider::PAIRED[$opening];
 
-        return $openingChar . $body . $closingChar;
+        return $opening . $body . $closing;
     }
 }
