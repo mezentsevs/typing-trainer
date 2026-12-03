@@ -66,13 +66,11 @@ class WordSpecialCharsAttacher
 
     private function getAvailableOpeningPairedSpecials(array $availableSpecials): array
     {
-        $availableOpeningPairedChars = array_intersect(
-            array_keys(WordDataProvider::PAIRED),
-            $availableSpecials,
-        );
+        $opening = array_keys(WordDataProvider::PAIRED);
+        $availableOpening = array_intersect($availableSpecials, $opening);
 
-        return array_filter($availableOpeningPairedChars, function ($openingChar) use ($availableSpecials) {
-            return in_array(WordDataProvider::PAIRED[$openingChar], $availableSpecials, true);
+        return array_filter($availableOpening, function ($opening) use ($availableSpecials) {
+            return in_array(WordDataProvider::PAIRED[$opening], $availableSpecials, true);
         });
     }
 
