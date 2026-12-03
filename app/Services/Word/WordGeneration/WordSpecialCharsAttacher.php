@@ -38,20 +38,20 @@ class WordSpecialCharsAttacher
 
     private function getSpecialCharType(array $availableSpecials): string
     {
-        $singleSpecialChars = $this->getAvailableSingleSpecials($availableSpecials);
-        $availableOpeningPairedChars = $this->getAvailableOpeningPairedSpecials($availableSpecials);
+        $single = $this->getAvailableSingleSpecials($availableSpecials);
+        $openingPaired = $this->getAvailableOpeningPairedSpecials($availableSpecials);
 
-        $totalOptions = ['none'];
+        $types = ['none'];
 
-        if (!empty($singleSpecialChars)) {
-            $totalOptions[] = 'single';
+        if (!empty($single)) {
+            $types[] = 'single';
         }
 
-        if (!empty($availableOpeningPairedChars)) {
-            $totalOptions[] = 'paired';
+        if (!empty($openingPaired)) {
+            $types[] = 'paired';
         }
 
-        return $totalOptions[array_rand($totalOptions)];
+        return $types[array_rand($types)];
     }
 
     private function getAvailableSingleSpecials(array $availableSpecials): array
