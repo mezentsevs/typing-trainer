@@ -24,8 +24,8 @@ class WordSpecialCharsAttacher
 
         return match ($type) {
             'none' => $body,
-            'single' => $this->addSingleSpecial($body, $available),
-            'paired' => $this->addPairedSpecials($body, $available),
+            'single' => $this->attachSingleSpecial($body, $available),
+            'paired' => $this->attachPairedSpecials($body, $available),
         };
     }
 
@@ -74,7 +74,7 @@ class WordSpecialCharsAttacher
         });
     }
 
-    private function addSingleSpecial(string $body, array $availableSpecials): string
+    private function attachSingleSpecial(string $body, array $availableSpecials): string
     {
         $singles = $this->getAvailableSingleSpecials($availableSpecials);
         $single = $singles[array_rand($singles)];
@@ -86,7 +86,7 @@ class WordSpecialCharsAttacher
         return RandomHelper::flipCoin() ? $single . $body : $body . $single;
     }
 
-    private function addPairedSpecials(string $body, array $availableSpecials): string
+    private function attachPairedSpecials(string $body, array $availableSpecials): string
     {
         $availableOpening = $this->getAvailableOpeningPairedSpecials($availableSpecials);
         $opening = $availableOpening[array_rand($availableOpening)];
