@@ -56,12 +56,12 @@ class WordSpecialCharsAttacher
 
     private function getAvailableSingleSpecials(array $availableSpecials): array
     {
-        $pairedSymbolChars = array_merge(
+        $paired = array_merge(
             array_keys(WordDataProvider::PAIRED),
             array_values(WordDataProvider::PAIRED),
         );
 
-        return array_diff($availableSpecials, $pairedSymbolChars);
+        return array_diff($availableSpecials, $paired);
     }
 
     private function getAvailableOpeningPairedSpecials(array $availableSpecials): array
