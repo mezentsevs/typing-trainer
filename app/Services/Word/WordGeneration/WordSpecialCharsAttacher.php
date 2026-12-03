@@ -38,12 +38,12 @@ class WordSpecialCharsAttacher
 
     private function getSpecialCharType(array $availableSpecials): string
     {
-        $single = $this->getAvailableSingleSpecials($availableSpecials);
+        $singles = $this->getAvailableSingleSpecials($availableSpecials);
         $openingPaired = $this->getAvailableOpeningPairedSpecials($availableSpecials);
 
         $types = ['none'];
 
-        if (!empty($single)) {
+        if (!empty($singles)) {
             $types[] = 'single';
         }
 
