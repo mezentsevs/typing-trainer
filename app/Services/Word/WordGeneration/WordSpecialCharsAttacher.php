@@ -76,14 +76,14 @@ class WordSpecialCharsAttacher
 
     private function addSingleSpecial(string $body, array $availableSpecials): string
     {
-        $singleSpecialChars = $this->getAvailableSingleSpecials($availableSpecials);
-        $specialChar = $singleSpecialChars[array_rand($singleSpecialChars)];
+        $singles = $this->getAvailableSingleSpecials($availableSpecials);
+        $single = $singles[array_rand($singles)];
 
-        if ($this->wordDataProvider->isPunctuation($specialChar)) {
-            return $body . $specialChar;
+        if ($this->wordDataProvider->isPunctuation($single)) {
+            return $body . $single;
         }
 
-        return RandomHelper::flipCoin() ? $specialChar . $body : $body . $specialChar;
+        return RandomHelper::flipCoin() ? $single . $body : $body . $single;
     }
 
     private function addPairedSpecials(string $body, array $availableSpecials): string
