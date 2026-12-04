@@ -65,7 +65,7 @@ class WordServiceTest extends TestCase
         for ($i = 0; $i < 100; $i++) {
             $word = $this->service->generate($data['language'], $data['availableChars'], $data['newChars']);
 
-            if (mb_strpos($word, $data['openingChar']) !== false) {
+            if (mb_strpos($word, $data['opening']) !== false) {
                 $wordsWithPairedChars[] = $word;
             }
         }
@@ -73,19 +73,19 @@ class WordServiceTest extends TestCase
         $this->assertGreaterThan(
             0,
             count($wordsWithPairedChars),
-            "No words generated with opening char '{$data['openingChar']}' for language {$data['language']}.",
+            "No words generated with opening char '{$data['opening']}' for language {$data['language']}.",
         );
 
         foreach ($wordsWithPairedChars as $word) {
             $this->assertStringStartsWith(
-                $data['openingChar'],
+                $data['opening'],
                 $word,
-                "Word '{$word}' does not start with opening char '{$data['openingChar']}' for language {$data['language']}.",
+                "Word '{$word}' does not start with opening char '{$data['opening']}' for language {$data['language']}.",
             );
             $this->assertStringEndsWith(
-                $data['closingChar'],
+                $data['closing'],
                 $word,
-                "Word '{$word}' does not end with closing char '{$data['closingChar']}' for language {$data['language']}.",
+                "Word '{$word}' does not end with closing char '{$data['closing']}' for language {$data['language']}.",
             );
         }
     }

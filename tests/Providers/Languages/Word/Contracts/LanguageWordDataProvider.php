@@ -56,17 +56,17 @@ abstract class LanguageWordDataProvider
         $specials = $this->getSpecials();
         $pairedBaseChar = $this->getPairedBaseChar();
 
-        foreach (WordDataProvider::PAIRED as $openingChar => $closingChar) {
-            if (in_array($openingChar, $specials, true) &&
-                in_array($closingChar, $specials, true)) {
-                $chars = [$pairedBaseChar, $openingChar, $closingChar];
+        foreach (WordDataProvider::PAIRED as $opening => $closing) {
+            if (in_array($opening, $specials, true) &&
+                in_array($closing, $specials, true)) {
+                $chars = [$pairedBaseChar, $opening, $closing];
 
-                $data["{$languageCode} {$openingChar}{$closingChar}"] = [[
+                $data["{$languageCode} {$opening}{$closing}"] = [[
                     'availableChars' => $chars,
                     'newChars' => $chars,
                     'language' => $languageCode,
-                    'openingChar' => $openingChar,
-                    'closingChar' => $closingChar,
+                    'opening' => $opening,
+                    'closing' => $closing,
                 ]];
             }
         }
