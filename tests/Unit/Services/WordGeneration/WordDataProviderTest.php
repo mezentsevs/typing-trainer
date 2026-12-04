@@ -43,11 +43,19 @@ class WordDataProviderTest extends TestCase
         }
     }
 
+    public function testPairedConstantHasUniqueKeys(): void
+    {
+        $this->assertUniqueCharacters(
+            array_keys(WordDataProvider::PAIRED),
+            'Constant PAIRED should have unique keys.',
+        );
+    }
+
     public function testPairedConstantHasUniqueValues(): void
     {
         $this->assertUniqueCharacters(
             array_values(WordDataProvider::PAIRED),
-            'Constant PAIRED should be unique.',
+            'Constant PAIRED should have unique values.',
         );
     }
 
