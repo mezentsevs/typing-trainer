@@ -6,7 +6,16 @@ use App\Languages\Registry\LanguageRegistry;
 
 class WordDataProvider
 {
-    public const array PAIRED = ['(' => ')', '[' => ']', '{' => '}', '<' => '>', '"' => '"', "'" => "'", '`' => '`'];
+    public const array PAIRED = [
+        '(' => ')',
+        '[' => ']',
+        '{' => '}',
+        '<' => '>',
+        '"' => '"',
+        "'" => "'",
+        '`' => '`',
+        '«' => '»',
+    ];
     public const array PUNCTUATION = [',', '.', ';', ':', '!', '?'];
 
     public const int MAX_BODY_LENGTH = 8;
