@@ -7,7 +7,7 @@ use Tests\Traits\Constants\WithCharacterConstants;
 
 trait WithCharacterAssertions
 {
-    use WithCharacterConstants;
+    use WithCharacterConstants, WithStringAssertions;
 
     protected function assertSingleCharacterString(string $char): void
     {
@@ -31,12 +31,7 @@ trait WithCharacterAssertions
 
     protected function assertUniqueCharacters(array $characters, string $message = 'Characters should be unique.'): void
     {
-        $uniqueCharacters = array_unique($characters);
-
-        Assert::assertCount(
-            count($characters),
-            $uniqueCharacters,
-            $message,
-        );
+        $this->assertArrayOfSingleCharacterStrings($characters);
+        $this->assertUniqueStrings($characters, $message);
     }
 }

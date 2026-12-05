@@ -8,6 +8,7 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 use Tests\Providers\CommonDataProvider;
 use Tests\TestCase;
 use Tests\Traits\Assertions\WithCharacterAssertions;
+use Tests\Traits\Assertions\WithConstantAssertions;
 use Tests\Traits\Constants\WithLanguageRegistryConstants;
 use Tests\Traits\Constants\WithWordDataProviderConstants;
 use Tests\Traits\WithCharacter;
@@ -16,6 +17,7 @@ class WordDataProviderTest extends TestCase
 {
     use WithCharacter,
         WithCharacterAssertions,
+        WithConstantAssertions,
         WithLanguageRegistryConstants,
         WithWordDataProviderConstants;
 
@@ -45,9 +47,13 @@ class WordDataProviderTest extends TestCase
 
     public function testPairedConstantHasUniqueKeys(): void
     {
-        $this->assertUniqueCharacters(
-            array_keys(WordDataProvider::PAIRED),
-            'Constant PAIRED should have unique keys.',
+        $className = WordDataProvider::class;
+        $constantName = 'PAIRED';
+
+        $this->assertUniqueConstantKeys(
+            $className,
+            $constantName,
+            "Constant {$constantName} should have unique keys.",
         );
     }
 
