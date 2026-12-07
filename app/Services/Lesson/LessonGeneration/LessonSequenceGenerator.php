@@ -55,10 +55,13 @@ class LessonSequenceGenerator
 
     private function calculateLessonLength(int $lessonNumber, int $lessonCount): int
     {
+        $min = self::MIN_LESSON_LENGTH;
+        $max = self::MAX_LESSON_LENGTH;
+
         if ($lessonCount <= 1) {
-            return self::MIN_LESSON_LENGTH;
+            return $min;
         }
 
-        return self::MIN_LESSON_LENGTH + (int)((self::MAX_LESSON_LENGTH - self::MIN_LESSON_LENGTH) * ($lessonNumber - 1) / ($lessonCount - 1));
+        return $min + (int)(($max - $min) * ($lessonNumber - 1) / ($lessonCount - 1));
     }
 }
