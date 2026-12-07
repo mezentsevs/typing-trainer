@@ -26,11 +26,7 @@ class LessonSequenceGenerator
 
         for ($i = 0; $i < $lessonCount; $i++) {
             $charsPerLesson = max(1, (int)ceil($introductionOrderCount / max(1, $lessonCount - $i)));
-            $newChars = [];
-
-            for ($j = 0; $j < $charsPerLesson && !empty($remainingChars); $j++) {
-                $newChars[] = array_shift($remainingChars);
-            }
+            $newChars = array_splice($remainingChars, 0, $charsPerLesson);
 
             if (empty($newChars) && !empty($introductionOrder)) {
                 $newChars = $introductionOrder;
