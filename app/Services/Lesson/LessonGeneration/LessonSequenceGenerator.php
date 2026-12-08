@@ -25,8 +25,8 @@ class LessonSequenceGenerator
         $introductionOrderCount = count($introductionOrder);
 
         $unassignedChars = $introductionOrder;
-        $lessonBlueprints = [];
         $availableCharsString = '';
+        $result = [];
 
         for ($i = 0; $i < $lessonCount; $i++) {
             $newCharsCount = $this->calculateNewCharsCount($introductionOrderCount, $lessonCount - $i);
@@ -40,7 +40,7 @@ class LessonSequenceGenerator
             $availableCharsString .= $newCharsString;
             $length = $this->calculateLessonLength($i + 1, $lessonCount);
 
-            $lessonBlueprints[] = new LessonBlueprint(
+            $result[] = new LessonBlueprint(
                 $language,
                 $i + 1,
                 $lessonCount,
@@ -50,7 +50,7 @@ class LessonSequenceGenerator
             );
         }
 
-        return $lessonBlueprints;
+        return $result;
     }
 
     private function calculateNewCharsCount(int $introductionOrderCount, int $remainingLessonCount): int
