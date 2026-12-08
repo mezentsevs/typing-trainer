@@ -17,6 +17,11 @@ class LessonSequenceGenerator
     public function generate(string $language, int $lessonCount): array
     {
         $introductionOrder = $this->languageRegistry->getSupportedOrDefault($language)->getIntroductionOrder();
+
+        if (empty($introductionOrder)) {
+            return [];
+        }
+
         $introductionOrderCount = count($introductionOrder);
 
         $unassignedChars = $introductionOrder;
@@ -27,7 +32,7 @@ class LessonSequenceGenerator
             $newCharsCount = $this->calculateNewCharsCount($introductionOrderCount, $lessonCount - $i);
             $newChars = array_splice($unassignedChars, 0, $newCharsCount);
 
-            if (empty($newChars) && !empty($introductionOrder)) {
+            if (empty($newChars)) {
                 $newChars = $introductionOrder;
             }
 
