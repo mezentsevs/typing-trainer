@@ -19,13 +19,13 @@ class LessonSequenceGenerator
         $introductionOrder = $this->languageRegistry->getSupportedOrDefault($language)->getIntroductionOrder();
         $introductionOrderCount = count($introductionOrder);
 
-        $remainingChars = $introductionOrder;
+        $unassignedChars = $introductionOrder;
         $lessonBlueprints = [];
         $availableCharsString = '';
 
         for ($i = 0; $i < $lessonCount; $i++) {
             $newCharsCount = $this->calculateNewCharsCount($introductionOrderCount, $lessonCount - $i);
-            $newChars = array_splice($remainingChars, 0, $newCharsCount);
+            $newChars = array_splice($unassignedChars, 0, $newCharsCount);
 
             if (empty($newChars) && !empty($introductionOrder)) {
                 $newChars = $introductionOrder;
