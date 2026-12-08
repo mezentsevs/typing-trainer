@@ -16,10 +16,9 @@ class LessonSequenceGenerator
 
     public function generate(string $language, int $lessonCount): array
     {
-        $introductionOrder = $this->languageRegistry
-            ->getSupportedOrDefault($language)
-            ->getIntroductionOrder();
+        $introductionOrder = $this->languageRegistry->getSupportedOrDefault($language)->getIntroductionOrder();
         $introductionOrderCount = count($introductionOrder);
+
         $remainingChars = $introductionOrder;
         $lessonBlueprints = [];
         $availableCharsString = '';
