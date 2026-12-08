@@ -25,7 +25,7 @@ class LessonSequenceGenerator
         $introductionOrderCount = count($introductionOrder);
 
         $unassignedChars = $introductionOrder;
-        $availableCharsString = '';
+        $availableChars = '';
         $result = [];
 
         for ($i = 0; $i < $lessonCount; $i++) {
@@ -33,22 +33,16 @@ class LessonSequenceGenerator
             $remainingLessonCount = $lessonCount - $i;
 
             $newCharsCount = $this->calculateNewCharsCount($introductionOrderCount, $remainingLessonCount);
-            $newChars = array_splice($unassignedChars, 0, $newCharsCount);
-
-            if (empty($newChars)) {
-                $newChars = $introductionOrder;
-            }
-
-            $newCharsString = implode('', $newChars);
-            $availableCharsString .= $newCharsString;
+            $newChars = implode('', array_splice($unassignedChars, 0, $newCharsCount) ?: $introductionOrder);
+            $availableChars .= $newChars;
             $length = $this->calculateLessonLength($lessonNumber, $lessonCount);
 
             $result[] = new LessonBlueprint(
                 $language,
                 $lessonNumber,
                 $lessonCount,
-                $availableCharsString,
-                $newCharsString,
+                $availableChars,
+                $newChars,
                 $length,
             );
         }
