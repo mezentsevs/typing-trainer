@@ -2,7 +2,7 @@ export default interface Lesson {
     id: number;
     user_id: number;
     number: number;
-    total: number;
+    count: number;
     language: string;
     new_chars: string;
     text: string;

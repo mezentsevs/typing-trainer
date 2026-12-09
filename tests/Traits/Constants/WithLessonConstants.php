@@ -14,7 +14,7 @@ trait WithLessonConstants
         'id',
         'user_id',
         'number',
-        'total',
+        'count',
         'language',
         'new_chars',
         'text',

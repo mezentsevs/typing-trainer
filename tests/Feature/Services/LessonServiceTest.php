@@ -92,7 +92,7 @@ class LessonServiceTest extends TestCase
         $this->assertEquals($this->user->id, $lesson->user_id);
         $this->assertEquals($data['language'], $lesson->language);
         $this->assertEquals($data['lessonNumber'], $lesson->number);
-        $this->assertEquals($data['lessonCount'], $lesson->total);
+        $this->assertEquals($data['lessonCount'], $lesson->count);
 
         $this->assertIsString($lesson->new_chars);
         $this->assertNotEmpty($lesson->new_chars);

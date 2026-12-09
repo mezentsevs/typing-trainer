@@ -11,7 +11,7 @@ return new class () extends Migration {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->unsignedInteger('number');
-            $table->unsignedInteger('total');
+            $table->unsignedInteger('count');
             $table->string('language');
             $table->string('new_chars');
             $table->text('text')->nullable();

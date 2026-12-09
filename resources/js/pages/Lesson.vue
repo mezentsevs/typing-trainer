@@ -3,7 +3,7 @@
         <header class="flex flex-row items-center relative">
             <Heading :level="1" class="text-2xl">
                 Lesson
-                <template v-if="lesson">{{ lesson.number }}/{{ lesson.total }}</template>
+                <template v-if="lesson">{{ lesson.number }}/{{ lesson.count }}</template>
             </Heading>
             <SuccessBanner
                 v-if="isCompleted && isSuccessful"
@@ -132,7 +132,7 @@ const nextLessonNumber: ComputedRef<number> = computed((): number => {
         return 0;
     }
 
-    return lesson.value.number < lesson.value.total ? lesson.value.number + 1 : 0;
+    return lesson.value.number < lesson.value.count ? lesson.value.number + 1 : 0;
 });
 
 const prepareNextLesson = (): void => {

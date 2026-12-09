@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $user_id
  * @property int $number
- * @property int $total
+ * @property int $count
  * @property string $language
  * @property string $new_chars
  * @property string|null $text
@@ -26,13 +26,13 @@ use Illuminate\Support\Carbon;
  * @method static Builder<static>|Lesson newModelQuery()
  * @method static Builder<static>|Lesson newQuery()
  * @method static Builder<static>|Lesson query()
+ * @method static Builder<static>|Lesson whereCount($value)
  * @method static Builder<static>|Lesson whereCreatedAt($value)
  * @method static Builder<static>|Lesson whereId($value)
  * @method static Builder<static>|Lesson whereLanguage($value)
  * @method static Builder<static>|Lesson whereNewChars($value)
  * @method static Builder<static>|Lesson whereNumber($value)
  * @method static Builder<static>|Lesson whereText($value)
- * @method static Builder<static>|Lesson whereTotal($value)
  * @method static Builder<static>|Lesson whereUpdatedAt($value)
  * @method static Builder<static>|Lesson whereUserId($value)
  * @mixin \Eloquent
@@ -41,7 +41,7 @@ class Lesson extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'number', 'total', 'language', 'new_chars', 'text'];
+    protected $fillable = ['user_id', 'number', 'count', 'language', 'new_chars', 'text'];
 
     public function results(): HasMany
     {

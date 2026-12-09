@@ -246,7 +246,7 @@ class LessonsShowTest extends LessonTestCase
         $lesson = $this->createLesson($this->user, [
             'language' => $language,
             'number' => self::MAX_LESSON_COUNT,
-            'total' => self::MAX_LESSON_COUNT,
+            'count' => self::MAX_LESSON_COUNT,
         ]);
 
         $lessonUri = sprintf(self::LESSONS_SHOW_URI_TEMPLATE, $lesson->language, $lesson->number);

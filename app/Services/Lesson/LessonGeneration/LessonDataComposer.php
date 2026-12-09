@@ -15,7 +15,7 @@ class LessonDataComposer
         return [
             'user_id' => $userId,
             'number' => $blueprint->number,
-            'total' => $blueprint->count,
+            'count' => $blueprint->count,
             'language' => $blueprint->language,
             'new_chars' => $blueprint->newChars,
             'text' => $this->lessonTextGenerator->generate($blueprint),
