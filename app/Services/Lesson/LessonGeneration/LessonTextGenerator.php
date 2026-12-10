@@ -100,9 +100,8 @@ class LessonTextGenerator
 
     private function formatText(string $text, int $length): string
     {
-        $lines = explode("\n", $text);
-        $lines = array_map('rtrim', $lines);
-        $text = implode("\n", array_filter($lines, fn ($line) => !empty($line)));
+        $lines = array_map('rtrim', explode("\n", $text));
+        $text = implode("\n", array_filter($lines, fn (string $line): bool => !empty($line)));
 
         return rtrim(mb_substr($text, 0, $length), "\n");
     }
