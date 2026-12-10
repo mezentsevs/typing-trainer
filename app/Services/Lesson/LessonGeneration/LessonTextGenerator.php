@@ -90,7 +90,7 @@ class LessonTextGenerator
             }
         }
 
-        return $this->formatFinalText($text, $blueprint->length);
+        return $this->formatText($text, $blueprint->length);
     }
 
     private function determineSeparator(int $lineWordCount, int $currentLineWords): string
@@ -98,7 +98,7 @@ class LessonTextGenerator
         return $lineWordCount >= $currentLineWords ? "\n" : ' ';
     }
 
-    private function formatFinalText(string $text, int $length): string
+    private function formatText(string $text, int $length): string
     {
         $lines = explode("\n", $text);
         $lines = array_map('rtrim', $lines);
