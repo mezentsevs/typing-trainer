@@ -102,9 +102,7 @@ class LessonTextGenerator
     {
         $lines = explode("\n", $text);
         $lines = array_map('rtrim', $lines);
-        $text = implode("\n", array_filter($lines, function ($line) {
-            return !empty($line);
-        }));
+        $text = implode("\n", array_filter($lines, fn ($line) => !empty($line)));
 
         return rtrim(mb_substr($text, 0, $length), "\n");
     }
