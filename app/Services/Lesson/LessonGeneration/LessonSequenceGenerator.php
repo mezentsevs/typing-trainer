@@ -38,11 +38,11 @@ class LessonSequenceGenerator
             $length = $this->calculateLessonLength($lessonNumber, $lessonCount);
 
             $result[] = new LessonBlueprint(
-                $language,
                 $lessonNumber,
                 $lessonCount,
-                $availableChars,
+                $language,
                 $newChars,
+                $availableChars,
                 $length,
             );
         }
