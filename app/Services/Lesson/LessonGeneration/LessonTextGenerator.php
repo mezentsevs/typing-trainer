@@ -20,12 +20,12 @@ class LessonTextGenerator
 
     public function generate(LessonBlueprint $blueprint): string
     {
-        $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
-        $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
-
-        if (empty($availableChars)) {
+        if (empty($blueprint->availableChars)) {
             return '';
         }
+
+        $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
+        $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
 
         $text = '';
         $wordsAdded = 0;
