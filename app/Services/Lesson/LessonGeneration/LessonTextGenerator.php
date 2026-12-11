@@ -11,7 +11,7 @@ class LessonTextGenerator
     private const string ENCODING = 'UTF-8';
     private const int MIN_WORDS_PER_LINE = 2;
     private const int MAX_WORDS_PER_LINE = 8;
-    private const int WORDS_BEFORE_NEWLINE = 2;
+    private const int WORDS_PER_PAIR = 2;
     private const int MIN_WORD_LENGTH_TO_COUNT = 3;
 
     private int $wordsPerLine = 0;
@@ -66,7 +66,7 @@ class LessonTextGenerator
                     break;
                 }
 
-                if ($this->currentWordsPerLine + self::WORDS_BEFORE_NEWLINE > $this->wordsPerLine) {
+                if ($this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine) {
                     $result .= "\n";
                     $this->setupWordsPerLine();
                 }
