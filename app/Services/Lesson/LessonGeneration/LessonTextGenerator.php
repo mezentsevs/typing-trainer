@@ -66,7 +66,7 @@ class LessonTextGenerator
                     break;
                 }
 
-                if ($this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine) {
+                if ($this->willLineOverflowWithWordsPair()) {
                     $result .= "\n";
                     $this->setupWordsPerLine();
                 }
@@ -103,6 +103,11 @@ class LessonTextGenerator
     private function determineSeparator(): string
     {
         return $this->currentWordsPerLine >= $this->wordsPerLine ? "\n" : ' ';
+    }
+
+    private function willLineOverflowWithWordsPair(): bool
+    {
+        return $this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine;
     }
 
     private function formatText(string $text, int $length): string
