@@ -14,6 +14,9 @@ class LessonTextGenerator
     private const int WORDS_BEFORE_NEWLINE = 2;
     private const int MIN_WORD_LENGTH_TO_COUNT = 3;
 
+    private int $wordsPerLine = 0;
+    private int $currentWordsPerLine = 0;
+
     public function __construct(private WordService $wordService)
     {
     }
@@ -24,20 +27,19 @@ class LessonTextGenerator
             return '';
         }
 
-        $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
+        $this->setupWordsPerLine();
+
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
         $wordsAdded = 0;
-        $lineWordCount = 0;
         $isFirstOfPair = true;
         $baseWord = null;
         $result = '';
         while (mb_strlen($result) < $blueprint->length) {
             if ($wordsAdded > 0) {
-                $separator = $this->determineSeparator($lineWordCount, $currentLineWords);
+                $separator = $this->determineSeparator();
                 if ($separator === "\n") {
-                    $lineWordCount = 0;
-                    $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
+                    $this->setupWordsPerLine();
                 }
 
                 if (mb_strlen($result) + mb_strlen($separator) > $blueprint->length) {
@@ -64,10 +66,9 @@ class LessonTextGenerator
                     break;
                 }
 
-                if ($lineWordCount + self::WORDS_BEFORE_NEWLINE > $currentLineWords) {
+                if ($this->currentWordsPerLine + self::WORDS_BEFORE_NEWLINE > $this->wordsPerLine) {
                     $result .= "\n";
-                    $lineWordCount = 0;
-                    $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
+                    $this->setupWordsPerLine();
                 }
             } else {
                 $currentWord = $baseWord;
@@ -84,7 +85,7 @@ class LessonTextGenerator
 
             if (mb_strlen($currentWord) >= self::MIN_WORD_LENGTH_TO_COUNT) {
                 $wordsAdded++;
-                $lineWordCount++;
+                $this->currentWordsPerLine++;
             }
         }
 
@@ -93,9 +94,15 @@ class LessonTextGenerator
         return $result;
     }
 
-    private function determineSeparator(int $lineWordCount, int $currentLineWords): string
+    private function setupWordsPerLine(): void
     {
-        return $lineWordCount >= $currentLineWords ? "\n" : ' ';
+        $this->wordsPerLine = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
+        $this->currentWordsPerLine = 0;
+    }
+
+    private function determineSeparator(): string
+    {
+        return $this->currentWordsPerLine >= $this->wordsPerLine ? "\n" : ' ';
     }
 
     private function formatText(string $text, int $length): string
