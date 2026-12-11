@@ -31,8 +31,8 @@ class LessonTextGenerator
         $lineWordCount = 0;
         $isFirstOfPair = true;
         $baseWord = null;
-        $text = '';
-        while (mb_strlen($text) < $blueprint->length) {
+        $result = '';
+        while (mb_strlen($result) < $blueprint->length) {
             if ($wordsAdded > 0) {
                 $separator = $this->determineSeparator($lineWordCount, $currentLineWords);
                 if ($separator === "\n") {
@@ -40,11 +40,11 @@ class LessonTextGenerator
                     $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
                 }
 
-                if (mb_strlen($text) + mb_strlen($separator) > $blueprint->length) {
+                if (mb_strlen($result) + mb_strlen($separator) > $blueprint->length) {
                     break;
                 }
 
-                $text .= $separator;
+                $result .= $separator;
             }
 
             if ($isFirstOfPair) {
@@ -52,7 +52,7 @@ class LessonTextGenerator
                 $currentWord = $baseWord;
                 $isFirstOfPair = false;
 
-                $remainingAfterFirst = $blueprint->length - mb_strlen($text) - mb_strlen($currentWord);
+                $remainingAfterFirst = $blueprint->length - mb_strlen($result) - mb_strlen($currentWord);
 
                 if ($wordsAdded > 0) {
                     $remainingAfterFirst -= mb_strlen($separator ?? ' ');
@@ -65,7 +65,7 @@ class LessonTextGenerator
                 }
 
                 if ($lineWordCount + self::WORDS_BEFORE_NEWLINE > $currentLineWords) {
-                    $text .= "\n";
+                    $result .= "\n";
                     $lineWordCount = 0;
                     $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
                 }
@@ -74,13 +74,13 @@ class LessonTextGenerator
                 $isFirstOfPair = true;
             }
 
-            $remainingLength = $blueprint->length - mb_strlen($text);
+            $remainingLength = $blueprint->length - mb_strlen($result);
 
             if (mb_strlen($currentWord) > $remainingLength) {
                 $currentWord = mb_substr($currentWord, 0, $remainingLength);
             }
 
-            $text .= $currentWord;
+            $result .= $currentWord;
 
             if (mb_strlen($currentWord) >= self::MIN_WORD_LENGTH_TO_COUNT) {
                 $wordsAdded++;
@@ -88,7 +88,9 @@ class LessonTextGenerator
             }
         }
 
-        return $this->formatText($text, $blueprint->length);
+        $result = $this->formatText($result, $blueprint->length);
+
+        return $result;
     }
 
     private function determineSeparator(int $lineWordCount, int $currentLineWords): string
