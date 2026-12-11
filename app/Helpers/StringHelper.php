@@ -6,6 +6,13 @@ use Illuminate\Support\Str;
 
 class StringHelper
 {
+    public static function truncate(string $string, int $length, string $encoding = 'UTF-8'): string
+    {
+        return mb_strlen($string, $encoding) > $length
+            ? mb_substr($string, 0, $length, $encoding)
+            : $string;
+    }
+
     public static function normalize(string $rawString, string $encoding = 'UTF-8'): string
     {
         $s = self::normalizeEncoding($rawString, $encoding);

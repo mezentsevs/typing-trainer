@@ -3,6 +3,7 @@
 namespace App\Services\Lesson\LessonGeneration;
 
 use App\Helpers\RandomHelper;
+use App\Helpers\StringHelper;
 use App\Services\Lesson\LessonGeneration\ValueObjects\LessonBlueprint;
 use App\Services\Word\WordService;
 
@@ -76,11 +77,7 @@ class LessonTextGenerator
             }
 
             $remainingLength = $blueprint->length - mb_strlen($result);
-
-            if (mb_strlen($currentWord) > $remainingLength) {
-                $currentWord = mb_substr($currentWord, 0, $remainingLength);
-            }
-
+            $currentWord = StringHelper::truncate($currentWord, $remainingLength, self::ENCODING);
             $result .= $currentWord;
 
             if (mb_strlen($currentWord) >= self::MIN_WORD_LENGTH_TO_COUNT) {
