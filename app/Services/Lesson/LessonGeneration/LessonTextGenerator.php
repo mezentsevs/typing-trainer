@@ -24,16 +24,14 @@ class LessonTextGenerator
             return '';
         }
 
+        $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
-
-        $text = '';
         $wordsAdded = 0;
         $lineWordCount = 0;
-        $currentLineWords = RandomHelper::rollRange(self::MIN_WORDS_PER_LINE, self::MAX_WORDS_PER_LINE);
         $isFirstOfPair = true;
         $baseWord = null;
-
+        $text = '';
         while (mb_strlen($text) < $blueprint->length) {
             if ($wordsAdded > 0) {
                 $separator = $this->determineSeparator($lineWordCount, $currentLineWords);
