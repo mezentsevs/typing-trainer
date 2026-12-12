@@ -41,11 +41,12 @@ class LessonTextGenerator
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
             if ($wordsAdded > 0) {
                 $separator = $this->determineSeparator();
+
                 if ($separator === self::LINE_SEPARATOR) {
                     $this->setupWordsPerLine();
                 }
 
-                if (mb_strlen($result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $blueprint->length) {
+                if ($this->willResultOverflowWithSeparator($result, $separator, $blueprint->length)) {
                     break;
                 }
 
@@ -108,6 +109,11 @@ class LessonTextGenerator
         return $this->currentWordsPerLine >= $this->wordsPerLine
             ? self::LINE_SEPARATOR
             : self::WORD_SEPARATOR;
+    }
+
+    private function willResultOverflowWithSeparator(string $result, string $separator, int $length): bool
+    {
+        return mb_strlen($result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $length;
     }
 
     private function willLineOverflowWithWordsPair(): bool
