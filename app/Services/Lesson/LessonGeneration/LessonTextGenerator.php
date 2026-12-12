@@ -117,9 +117,16 @@ class LessonTextGenerator
 
     private function formatText(string $text, int $length): string
     {
-        $lines = array_map('rtrim', explode(self::LINE_SEPARATOR, $text));
-        $text = implode(self::LINE_SEPARATOR, array_filter($lines, fn (string $line): bool => !empty($line)));
+        $lines = array_filter(
+            array_map('rtrim', explode(self::LINE_SEPARATOR, $text)),
+            fn (string $line): bool => !empty($line),
+        );
 
-        return rtrim(mb_substr($text, 0, $length, self::ENCODING), self::LINE_SEPARATOR);
+        $text = rtrim(
+            StringHelper::truncate(implode(self::LINE_SEPARATOR, $lines), $length, self::ENCODING),
+            self::LINE_SEPARATOR,
+        );
+
+        return $text;
     }
 }
