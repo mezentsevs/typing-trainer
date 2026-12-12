@@ -40,7 +40,7 @@ class LessonTextGenerator
         $result = '';
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
             if ($wordsAdded > 0) {
-                $separator = $this->determineSeparator();
+                $separator = $this->resolveSeparator();
 
                 if ($separator === self::LINE_SEPARATOR) {
                     $this->setupWordsPerLine();
@@ -104,7 +104,7 @@ class LessonTextGenerator
         $this->currentWordsPerLine = 0;
     }
 
-    private function determineSeparator(): string
+    private function resolveSeparator(): string
     {
         return $this->currentWordsPerLine >= $this->wordsPerLine
             ? self::LINE_SEPARATOR
