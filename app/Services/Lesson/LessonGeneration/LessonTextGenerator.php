@@ -36,14 +36,14 @@ class LessonTextGenerator
         $isFirstOfPair = true;
         $baseWord = null;
         $result = '';
-        while (mb_strlen($result) < $blueprint->length) {
+        while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
             if ($wordsAdded > 0) {
                 $separator = $this->determineSeparator();
                 if ($separator === "\n") {
                     $this->setupWordsPerLine();
                 }
 
-                if (mb_strlen($result) + mb_strlen($separator) > $blueprint->length) {
+                if (mb_strlen($result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $blueprint->length) {
                     break;
                 }
 
@@ -55,13 +55,17 @@ class LessonTextGenerator
                 $currentWord = $baseWord;
                 $isFirstOfPair = false;
 
-                $remainingAfterFirst = $blueprint->length - mb_strlen($result) - mb_strlen($currentWord);
+                $remainingAfterFirst = $blueprint->length
+                    - mb_strlen($result, self::ENCODING)
+                    - mb_strlen($currentWord, self::ENCODING);
 
                 if ($wordsAdded > 0) {
-                    $remainingAfterFirst -= mb_strlen($separator ?? ' ');
+                    $remainingAfterFirst -= mb_strlen($separator ?? ' ', self::ENCODING);
                 }
 
-                $remainingAfterSecond = $remainingAfterFirst - mb_strlen(' ') - mb_strlen($currentWord);
+                $remainingAfterSecond = $remainingAfterFirst
+                    - mb_strlen(' ', self::ENCODING)
+                    - mb_strlen($currentWord, self::ENCODING);
 
                 if ($remainingAfterFirst < 0 || $remainingAfterSecond < 0) {
                     break;
@@ -76,11 +80,11 @@ class LessonTextGenerator
                 $isFirstOfPair = true;
             }
 
-            $remainingLength = $blueprint->length - mb_strlen($result);
+            $remainingLength = $blueprint->length - mb_strlen($result, self::ENCODING);
             $currentWord = StringHelper::truncate($currentWord, $remainingLength, self::ENCODING);
             $result .= $currentWord;
 
-            if (mb_strlen($currentWord) >= self::MIN_WORD_LENGTH_TO_COUNT) {
+            if (mb_strlen($currentWord, self::ENCODING) >= self::MIN_WORD_LENGTH_TO_COUNT) {
                 $wordsAdded++;
                 $this->currentWordsPerLine++;
             }
@@ -112,6 +116,6 @@ class LessonTextGenerator
         $lines = array_map('rtrim', explode("\n", $text));
         $text = implode("\n", array_filter($lines, fn (string $line): bool => !empty($line)));
 
-        return rtrim(mb_substr($text, 0, $length), "\n");
+        return rtrim(mb_substr($text, 0, $length, self::ENCODING), "\n");
     }
 }
