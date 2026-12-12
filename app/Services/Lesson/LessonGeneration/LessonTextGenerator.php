@@ -10,6 +10,8 @@ use App\Services\Word\WordService;
 class LessonTextGenerator
 {
     private const string ENCODING = 'UTF-8';
+    private const string WORD_SEPARATOR = ' ';
+    private const string LINE_SEPARATOR = "\n";
     private const int MIN_WORDS_PER_LINE = 2;
     private const int MAX_WORDS_PER_LINE = 8;
     private const int WORDS_PER_PAIR = 2;
@@ -39,7 +41,7 @@ class LessonTextGenerator
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
             if ($wordsAdded > 0) {
                 $separator = $this->determineSeparator();
-                if ($separator === "\n") {
+                if ($separator === self::LINE_SEPARATOR) {
                     $this->setupWordsPerLine();
                 }
 
@@ -60,11 +62,11 @@ class LessonTextGenerator
                     - mb_strlen($currentWord, self::ENCODING);
 
                 if ($wordsAdded > 0) {
-                    $remainingAfterFirst -= mb_strlen($separator ?? ' ', self::ENCODING);
+                    $remainingAfterFirst -= mb_strlen($separator ?? self::WORD_SEPARATOR, self::ENCODING);
                 }
 
                 $remainingAfterSecond = $remainingAfterFirst
-                    - mb_strlen(' ', self::ENCODING)
+                    - mb_strlen(self::WORD_SEPARATOR, self::ENCODING)
                     - mb_strlen($currentWord, self::ENCODING);
 
                 if ($remainingAfterFirst < 0 || $remainingAfterSecond < 0) {
@@ -72,7 +74,7 @@ class LessonTextGenerator
                 }
 
                 if ($this->willLineOverflowWithWordsPair()) {
-                    $result .= "\n";
+                    $result .= self::LINE_SEPARATOR;
                     $this->setupWordsPerLine();
                 }
             } else {
@@ -103,7 +105,9 @@ class LessonTextGenerator
 
     private function determineSeparator(): string
     {
-        return $this->currentWordsPerLine >= $this->wordsPerLine ? "\n" : ' ';
+        return $this->currentWordsPerLine >= $this->wordsPerLine
+            ? self::LINE_SEPARATOR
+            : self::WORD_SEPARATOR;
     }
 
     private function willLineOverflowWithWordsPair(): bool
@@ -113,9 +117,9 @@ class LessonTextGenerator
 
     private function formatText(string $text, int $length): string
     {
-        $lines = array_map('rtrim', explode("\n", $text));
-        $text = implode("\n", array_filter($lines, fn (string $line): bool => !empty($line)));
+        $lines = array_map('rtrim', explode(self::LINE_SEPARATOR, $text));
+        $text = implode(self::LINE_SEPARATOR, array_filter($lines, fn (string $line): bool => !empty($line)));
 
-        return rtrim(mb_substr($text, 0, $length, self::ENCODING), "\n");
+        return rtrim(mb_substr($text, 0, $length, self::ENCODING), self::LINE_SEPARATOR);
     }
 }
