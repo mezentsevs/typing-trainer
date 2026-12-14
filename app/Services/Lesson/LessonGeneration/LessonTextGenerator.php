@@ -6,6 +6,7 @@ use App\Helpers\RandomHelper;
 use App\Helpers\StringHelper;
 use App\Services\Lesson\LessonGeneration\ValueObjects\LessonBlueprint;
 use App\Services\Word\WordService;
+use Exception;
 
 class LessonTextGenerator
 {
@@ -15,7 +16,6 @@ class LessonTextGenerator
     private const int MIN_WORDS_PER_LINE = 2;
     private const int MAX_WORDS_PER_LINE = 8;
     private const int WORDS_PER_PAIR = 2;
-    private const int MIN_WORD_LENGTH_TO_COUNT = 3;
 
     private int $wordsPerLine = 0;
     private int $currentWordsPerLine = 0;
@@ -57,6 +57,11 @@ class LessonTextGenerator
 
             if ($isFirstOfPair) {
                 $baseWord = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
+
+                if ($baseWord === '') {
+                    throw new Exception('Generated word must not be empty.');
+                }
+
                 $currentWord = $baseWord;
                 $isFirstOfPair = false;
 
@@ -73,14 +78,10 @@ class LessonTextGenerator
                 $isFirstOfPair = true;
             }
 
-            $remainingLength = $blueprint->length - mb_strlen($result, self::ENCODING);
-            $currentWord = StringHelper::truncate($currentWord, $remainingLength, self::ENCODING);
             $result .= $currentWord;
 
-            if (mb_strlen($currentWord, self::ENCODING) >= self::MIN_WORD_LENGTH_TO_COUNT) {
-                $wordsAdded++;
-                $this->currentWordsPerLine++;
-            }
+            $wordsAdded++;
+            $this->currentWordsPerLine++;
         }
 
         $result = $this->formatText($result, $blueprint->length);
