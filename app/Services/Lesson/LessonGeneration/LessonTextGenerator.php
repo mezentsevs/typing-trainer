@@ -39,6 +39,8 @@ class LessonTextGenerator
         $baseWord = null;
         $result = '';
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
+            $separator = null;
+
             if ($wordsAdded > 0) {
                 $separator = $this->resolveSeparator();
 
@@ -62,8 +64,8 @@ class LessonTextGenerator
                     - mb_strlen($result, self::ENCODING)
                     - mb_strlen($currentWord, self::ENCODING);
 
-                if ($wordsAdded > 0) {
-                    $remainingAfterFirst -= mb_strlen($separator ?? self::WORD_SEPARATOR, self::ENCODING);
+                if ($separator !== null) {
+                    $remainingAfterFirst -= mb_strlen($separator, self::ENCODING);
                 }
 
                 $remainingAfterSecond = $remainingAfterFirst
