@@ -60,19 +60,7 @@ class LessonTextGenerator
                 $currentWord = $baseWord;
                 $isFirstOfPair = false;
 
-                $remainingAfterFirst = $blueprint->length
-                    - mb_strlen($result, self::ENCODING)
-                    - mb_strlen($currentWord, self::ENCODING);
-
-                if ($separator !== null) {
-                    $remainingAfterFirst -= mb_strlen($separator, self::ENCODING);
-                }
-
-                $remainingAfterSecond = $remainingAfterFirst
-                    - mb_strlen(self::WORD_SEPARATOR, self::ENCODING)
-                    - mb_strlen($currentWord, self::ENCODING);
-
-                if ($remainingAfterFirst < 0 || $remainingAfterSecond < 0) {
+                if ($this->willResultOverflowWithWordsPair($result, $currentWord, $separator, $blueprint->length)) {
                     break;
                 }
 
@@ -116,6 +104,23 @@ class LessonTextGenerator
     private function willResultOverflowWithSeparator(string $result, string $separator, int $length): bool
     {
         return mb_strlen($result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $length;
+    }
+
+    private function willResultOverflowWithWordsPair(
+        string $result,
+        string $word,
+        ?string $separator,
+        int $length,
+    ): bool {
+        $wordsLength = self::WORDS_PER_PAIR * mb_strlen($word, self::ENCODING);
+        $lineBreakReserveLength = $separator !== null ? mb_strlen($separator, self::ENCODING) : 0;
+
+        $projectedLength = mb_strlen($result, self::ENCODING)
+            + $wordsLength
+            + mb_strlen(self::WORD_SEPARATOR, self::ENCODING)
+            + $lineBreakReserveLength;
+
+        return $projectedLength > $length;
     }
 
     private function willLineOverflowWithWordsPair(): bool
