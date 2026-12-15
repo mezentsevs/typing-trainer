@@ -19,6 +19,7 @@ class LessonTextGenerator
 
     private int $wordsPerLine = 0;
     private int $currentWordsPerLine = 0;
+    private bool $isFirstOfPair = true;
 
     public function __construct(private WordService $wordService)
     {
@@ -31,11 +32,11 @@ class LessonTextGenerator
         }
 
         $this->setupWordsPerLine();
+        $this->isFirstOfPair = true;
 
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
         $wordsAdded = 0;
-        $isFirstOfPair = true;
         $word = null;
         $result = '';
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
@@ -44,19 +45,13 @@ class LessonTextGenerator
             if ($wordsAdded > 0) {
                 $separator = $this->resolveSeparator();
 
-                if ($separator === self::LINE_SEPARATOR) {
-                    $this->setupWordsPerLine();
-                }
-
                 if ($this->willResultOverflowWithSeparator($result, $separator, $blueprint->length)) {
                     break;
                 }
-
-                $result .= $separator;
             }
 
-            if ($isFirstOfPair) {
-                $isFirstOfPair = false;
+            if ($this->isFirstOfPair) {
+                $this->isFirstOfPair = false;
 
                 $word = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
 
@@ -67,13 +62,16 @@ class LessonTextGenerator
                 if ($this->willResultOverflowWithWordsPair($result, $word, $separator, $blueprint->length)) {
                     break;
                 }
+            } else {
+                $this->isFirstOfPair = true;
+            }
 
-                if ($this->willLineOverflowWithWordsPair()) {
-                    $result .= self::LINE_SEPARATOR;
+            if ($separator !== null) {
+                $result .= $separator;
+
+                if ($separator === self::LINE_SEPARATOR) {
                     $this->setupWordsPerLine();
                 }
-            } else {
-                $isFirstOfPair = true;
             }
 
             $result .= $word;
@@ -95,9 +93,20 @@ class LessonTextGenerator
 
     private function resolveSeparator(): string
     {
-        return $this->currentWordsPerLine >= $this->wordsPerLine
+        return $this->willLineOverflowWithWordsPair() || $this->isWordsPerLineReached()
             ? self::LINE_SEPARATOR
             : self::WORD_SEPARATOR;
+    }
+
+    private function willLineOverflowWithWordsPair(): bool
+    {
+        return $this->isFirstOfPair
+            && $this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine;
+    }
+
+    private function isWordsPerLineReached(): bool
+    {
+        return $this->currentWordsPerLine >= $this->wordsPerLine;
     }
 
     private function willResultOverflowWithSeparator(string $result, string $separator, int $length): bool
@@ -112,19 +121,14 @@ class LessonTextGenerator
         int $length,
     ): bool {
         $wordsLength = self::WORDS_PER_PAIR * mb_strlen($word, self::ENCODING);
-        $lineBreakReserveLength = $separator !== null ? mb_strlen($separator, self::ENCODING) : 0;
+        $separatorLength = $separator !== null ? mb_strlen($separator, self::ENCODING) : 0;
 
         $projectedLength = mb_strlen($result, self::ENCODING)
             + $wordsLength
             + mb_strlen(self::WORD_SEPARATOR, self::ENCODING)
-            + $lineBreakReserveLength;
+            + $separatorLength;
 
         return $projectedLength > $length;
-    }
-
-    private function willLineOverflowWithWordsPair(): bool
-    {
-        return $this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine;
     }
 
     private function formatText(string $text, int $length): string
