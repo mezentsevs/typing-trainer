@@ -35,13 +35,12 @@ class LessonTextGenerator
 
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
-        $wordsAdded = 0;
         $word = null;
         $result = '';
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
             $separator = null;
 
-            if ($wordsAdded > 0) {
+            if ($result !== '') {
                 $separator = $this->resolveSeparator();
 
                 if ($this->willResultOverflowWithSeparator($result, $separator, $blueprint->length)) {
@@ -74,8 +73,6 @@ class LessonTextGenerator
             }
 
             $result .= $word;
-
-            $wordsAdded++;
             $this->currentWordsPerLine++;
         }
 
