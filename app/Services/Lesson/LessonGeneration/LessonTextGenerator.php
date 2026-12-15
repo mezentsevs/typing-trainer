@@ -3,7 +3,6 @@
 namespace App\Services\Lesson\LessonGeneration;
 
 use App\Helpers\RandomHelper;
-use App\Helpers\StringHelper;
 use App\Services\Lesson\LessonGeneration\ValueObjects\LessonBlueprint;
 use App\Services\Word\WordService;
 use Exception;
@@ -80,8 +79,6 @@ class LessonTextGenerator
             $this->currentWordsPerLine++;
         }
 
-        $result = $this->formatText($result, $blueprint->length);
-
         return $result;
     }
 
@@ -129,20 +126,5 @@ class LessonTextGenerator
             + $separatorLength;
 
         return $projectedLength > $length;
-    }
-
-    private function formatText(string $text, int $length): string
-    {
-        $lines = array_filter(
-            array_map('rtrim', explode(self::LINE_SEPARATOR, $text)),
-            fn (string $line): bool => !empty($line),
-        );
-
-        $text = rtrim(
-            StringHelper::truncate(implode(self::LINE_SEPARATOR, $lines), $length, self::ENCODING),
-            self::LINE_SEPARATOR,
-        );
-
-        return $text;
     }
 }
