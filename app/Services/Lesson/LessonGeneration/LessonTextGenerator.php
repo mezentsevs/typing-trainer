@@ -56,13 +56,13 @@ class LessonTextGenerator
             }
 
             if ($isFirstOfPair) {
+                $isFirstOfPair = false;
+
                 $word = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
 
                 if ($word === '') {
                     throw new Exception('Generated word must not be empty.');
                 }
-
-                $isFirstOfPair = false;
 
                 if ($this->willResultOverflowWithWordsPair($result, $word, $separator, $blueprint->length)) {
                     break;
