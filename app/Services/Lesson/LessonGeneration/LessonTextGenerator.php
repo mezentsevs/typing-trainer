@@ -36,7 +36,7 @@ class LessonTextGenerator
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
         $wordsAdded = 0;
         $isFirstOfPair = true;
-        $baseWord = null;
+        $word = null;
         $result = '';
         while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
             $separator = null;
@@ -56,16 +56,15 @@ class LessonTextGenerator
             }
 
             if ($isFirstOfPair) {
-                $baseWord = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
+                $word = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
 
-                if ($baseWord === '') {
+                if ($word === '') {
                     throw new Exception('Generated word must not be empty.');
                 }
 
-                $currentWord = $baseWord;
                 $isFirstOfPair = false;
 
-                if ($this->willResultOverflowWithWordsPair($result, $currentWord, $separator, $blueprint->length)) {
+                if ($this->willResultOverflowWithWordsPair($result, $word, $separator, $blueprint->length)) {
                     break;
                 }
 
@@ -74,11 +73,10 @@ class LessonTextGenerator
                     $this->setupWordsPerLine();
                 }
             } else {
-                $currentWord = $baseWord;
                 $isFirstOfPair = true;
             }
 
-            $result .= $currentWord;
+            $result .= $word;
 
             $wordsAdded++;
             $this->currentWordsPerLine++;
