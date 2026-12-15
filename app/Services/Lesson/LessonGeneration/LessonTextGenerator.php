@@ -19,6 +19,8 @@ class LessonTextGenerator
     private int $wordsPerLine = 0;
     private int $currentWordsPerLine = 0;
     private bool $isFirstOfPair = true;
+    private ?string $word = null;
+    private string $result = '';
 
     public function __construct(private WordService $wordService)
     {
@@ -30,20 +32,17 @@ class LessonTextGenerator
             return '';
         }
 
-        $this->setupWordsPerLine();
-        $this->isFirstOfPair = true;
+        $this->initialize();
 
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
-        $word = null;
-        $result = '';
-        while (mb_strlen($result, self::ENCODING) < $blueprint->length) {
+        while (mb_strlen($this->result, self::ENCODING) < $blueprint->length) {
             $separator = null;
 
-            if ($result !== '') {
+            if ($this->result !== '') {
                 $separator = $this->resolveSeparator();
 
-                if ($this->willResultOverflowWithSeparator($result, $separator, $blueprint->length)) {
+                if ($this->willResultOverflowWithSeparator($separator, $blueprint->length)) {
                     break;
                 }
             }
@@ -51,13 +50,13 @@ class LessonTextGenerator
             if ($this->isFirstOfPair) {
                 $this->isFirstOfPair = false;
 
-                $word = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
+                $this->word = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
 
-                if ($word === '') {
+                if ($this->word === '') {
                     throw new Exception('Generated word must not be empty.');
                 }
 
-                if ($this->willResultOverflowWithWordsPair($result, $word, $separator, $blueprint->length)) {
+                if ($this->willResultOverflowWithWordsPair($separator, $blueprint->length)) {
                     break;
                 }
             } else {
@@ -65,18 +64,26 @@ class LessonTextGenerator
             }
 
             if ($separator !== null) {
-                $result .= $separator;
+                $this->result .= $separator;
 
                 if ($separator === self::LINE_SEPARATOR) {
                     $this->setupWordsPerLine();
                 }
             }
 
-            $result .= $word;
+            $this->result .= $this->word;
             $this->currentWordsPerLine++;
         }
 
-        return $result;
+        return $this->result;
+    }
+
+    private function initialize(): void
+    {
+        $this->setupWordsPerLine();
+        $this->isFirstOfPair = true;
+        $this->word = null;
+        $this->result = '';
     }
 
     private function setupWordsPerLine(): void
@@ -103,25 +110,18 @@ class LessonTextGenerator
         return $this->currentWordsPerLine >= $this->wordsPerLine;
     }
 
-    private function willResultOverflowWithSeparator(string $result, string $separator, int $length): bool
+    private function willResultOverflowWithSeparator(string $separator, int $length): bool
     {
-        return mb_strlen($result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $length;
+        return mb_strlen($this->result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $length;
     }
 
-    private function willResultOverflowWithWordsPair(
-        string $result,
-        string $word,
-        ?string $separator,
-        int $length,
-    ): bool {
-        $wordsLength = self::WORDS_PER_PAIR * mb_strlen($word, self::ENCODING);
-        $separatorLength = $separator !== null ? mb_strlen($separator, self::ENCODING) : 0;
-
-        $projectedLength = mb_strlen($result, self::ENCODING)
-            + $wordsLength
+    private function willResultOverflowWithWordsPair(?string $separator, int $length): bool
+    {
+        $expectedLength = mb_strlen($this->result, self::ENCODING)
+            + mb_strlen($this->word, self::ENCODING) * self::WORDS_PER_PAIR
             + mb_strlen(self::WORD_SEPARATOR, self::ENCODING)
-            + $separatorLength;
+            + ($separator !== null ? mb_strlen($separator, self::ENCODING) : 0);
 
-        return $projectedLength > $length;
+        return $expectedLength > $length;
     }
 }
