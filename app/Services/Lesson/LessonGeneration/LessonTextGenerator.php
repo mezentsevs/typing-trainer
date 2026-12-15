@@ -36,7 +36,7 @@ class LessonTextGenerator
 
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
-        while (mb_strlen($this->result, self::ENCODING) < $blueprint->length) {
+        while ($this->getResultLength() < $blueprint->length) {
             $separator = null;
 
             if ($this->result !== '') {
@@ -92,6 +92,11 @@ class LessonTextGenerator
         $this->currentWordsPerLine = 0;
     }
 
+    private function getResultLength(): int
+    {
+        return mb_strlen($this->result, self::ENCODING);
+    }
+
     private function resolveSeparator(): string
     {
         return $this->willLineOverflowWithWordsPair() || $this->isWordsPerLineReached()
@@ -112,12 +117,12 @@ class LessonTextGenerator
 
     private function willResultOverflowWithSeparator(string $separator, int $length): bool
     {
-        return mb_strlen($this->result, self::ENCODING) + mb_strlen($separator, self::ENCODING) > $length;
+        return $this->getResultLength() + mb_strlen($separator, self::ENCODING) > $length;
     }
 
     private function willResultOverflowWithWordsPair(?string $separator, int $length): bool
     {
-        $expectedLength = mb_strlen($this->result, self::ENCODING)
+        $expectedLength = $this->getResultLength()
             + mb_strlen($this->word, self::ENCODING) * self::WORDS_PER_PAIR
             + mb_strlen(self::WORD_SEPARATOR, self::ENCODING)
             + ($separator !== null ? mb_strlen($separator, self::ENCODING) : 0);
