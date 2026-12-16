@@ -99,15 +99,15 @@ class LessonTextGenerator
 
     private function resolveSeparator(): string
     {
-        return $this->willLineOverflowWithWordsPair() || $this->isWordsPerLineReached()
-            ? self::LINE_SEPARATOR
-            : self::WORD_SEPARATOR;
+        $isLineFull = ($this->isFirstOfPair && $this->willLineOverflowWithWordsPair())
+            || $this->isWordsPerLineReached();
+
+        return $isLineFull ? self::LINE_SEPARATOR : self::WORD_SEPARATOR;
     }
 
     private function willLineOverflowWithWordsPair(): bool
     {
-        return $this->isFirstOfPair
-            && $this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine;
+        return $this->currentWordsPerLine + self::WORDS_PER_PAIR > $this->wordsPerLine;
     }
 
     private function isWordsPerLineReached(): bool
