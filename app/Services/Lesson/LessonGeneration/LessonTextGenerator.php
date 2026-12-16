@@ -50,11 +50,7 @@ class LessonTextGenerator
             if ($this->isFirstOfPair) {
                 $this->isFirstOfPair = false;
 
-                $this->word = $this->wordService->generate($blueprint->language, $availableChars, $newChars);
-
-                if ($this->word === '') {
-                    throw new Exception('Generated word must not be empty.');
-                }
+                $this->generateWord($blueprint->language, $availableChars, $newChars);
 
                 if ($this->willResultOverflowWithWordsPair($separator, $blueprint->length)) {
                     break;
@@ -118,6 +114,15 @@ class LessonTextGenerator
     private function willResultOverflowWithSeparator(string $separator, int $length): bool
     {
         return $this->getResultLength() + mb_strlen($separator, self::ENCODING) > $length;
+    }
+
+    private function generateWord(string $language, array $availableChars, array $newChars): void
+    {
+        $this->word = $this->wordService->generate($language, $availableChars, $newChars);
+
+        if ($this->word === '') {
+            throw new Exception('Generated word must not be empty.');
+        }
     }
 
     private function willResultOverflowWithWordsPair(?string $separator, int $length): bool
