@@ -69,7 +69,7 @@ class WordSpecialCharsAttacher
         $opening = array_keys(WordDataProvider::PAIRED);
         $availableOpening = array_intersect($availableSpecials, $opening);
 
-        return array_filter($availableOpening, function ($opening) use ($availableSpecials) {
+        return array_filter($availableOpening, function (string $opening) use ($availableSpecials): bool {
             return in_array(WordDataProvider::PAIRED[$opening], $availableSpecials, true);
         });
     }

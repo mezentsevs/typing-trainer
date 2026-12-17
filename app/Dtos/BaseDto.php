@@ -11,7 +11,7 @@ abstract class BaseDto
 {
     public static function fromArray(array $data): static
     {
-        return new static(...static::buildArgs(fn (string $name) => $data[$name] ?? null));
+        return new static(...static::buildArgs(fn (string $name): mixed => $data[$name] ?? null));
     }
 
     public static function fromRequest(Request $request): static
@@ -29,7 +29,7 @@ abstract class BaseDto
 
     public function toAttributes(): array
     {
-        return Arr::mapWithKeys(get_object_vars($this), fn ($value, $key) => [Str::snake($key) => $value]);
+        return Arr::mapWithKeys(get_object_vars($this), fn (mixed $value, string $key): array => [Str::snake($key) => $value]);
     }
 
     private static function buildArgs(callable $resolver): array

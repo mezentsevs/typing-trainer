@@ -9,7 +9,7 @@ class LanguageServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(LanguageRegistry::class, function () {
+        $this->app->singleton(LanguageRegistry::class, function (): LanguageRegistry {
             return LanguageRegistry::createDefault();
         });
     }

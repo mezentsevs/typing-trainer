@@ -90,7 +90,7 @@ class StringHelper
     private static function capitalizeEachLine(string $string): string
     {
         $lines = explode("\n", $string);
-        $capitalizedLines = array_map(function (string $line) {
+        $capitalizedLines = array_map(function (string $line): string {
             return Str::ucfirst($line);
         }, $lines);
 

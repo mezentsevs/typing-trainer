@@ -8,13 +8,14 @@ use App\Services\Test\TestGeneration\Strategies\TestRetrieveDatabaseStrategy;
 use App\Services\Test\TestGeneration\Strategies\TestRetrieveFileStrategy;
 use App\Services\Test\TestGeneration\TestGenerationOrchestrator;
 use App\Services\Test\TestService;
+use Illuminate\Container\Container;
 use Illuminate\Support\ServiceProvider;
 
 class TestServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(TestService::class, function ($app) {
+        $this->app->bind(TestService::class, function (Container $app): TestService {
             return new TestService($app->make(TestGenerationOrchestrator::class));
         });
 
@@ -25,7 +26,7 @@ class TestServiceProvider extends ServiceProvider
             TestRetrieveDatabaseStrategy::class,
         ], 'testRetrieveStrategies');
 
-        $this->app->bind(TestGenerationOrchestrator::class, function ($app) {
+        $this->app->bind(TestGenerationOrchestrator::class, function (Container $app): TestGenerationOrchestrator {
             return new TestGenerationOrchestrator(
                 iterator_to_array($app->tagged('testRetrieveStrategies'), false),
             );
