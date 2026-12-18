@@ -16,7 +16,7 @@ abstract class BaseDto
 
     public static function fromRequest(Request $request): static
     {
-        return new static(...static::buildArgs(function (string $name) use ($request) {
+        return new static(...static::buildArgs(function (string $name) use ($request): mixed {
             if ($name === 'userId') {
                 return $request->user()->id;
             }
