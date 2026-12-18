@@ -17,15 +17,15 @@ export const calculateSpeed = (typedLength: number, timeSeconds: number): number
 
 export const calculateErrors = (text: string, typed: string): number => {
     const length: number = Math.min(text.length, typed.length);
-    let errorCount: number = 0;
+    let result: number = 0;
 
     for (let i: number = 0; i < length; i++) {
         if (typed.charAt(i) !== text.charAt(i)) {
-            errorCount++;
+            result++;
         }
     }
 
-    return errorCount;
+    return result;
 };
 
 export const calculateProgress = (textLength: number, typedLength: number): number => {
