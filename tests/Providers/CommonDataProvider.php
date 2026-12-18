@@ -20,14 +20,14 @@ class CommonDataProvider
 
     public static function getSupportedLanguageCodes(): array
     {
-        $codes = [];
+        $result = [];
 
         foreach (LanguageRegistry::LANGUAGE_CLASSES as $languageClass) {
             /** @var Language $language */
             $language = new $languageClass();
-            $codes[] = $language->getCode();
+            $result[] = $language->getCode();
         }
 
-        return $codes;
+        return $result;
     }
 }
