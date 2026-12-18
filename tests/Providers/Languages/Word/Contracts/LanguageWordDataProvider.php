@@ -51,10 +51,10 @@ abstract class LanguageWordDataProvider
 
     public function providePairedCharsData(): array
     {
-        $data = [];
-        $languageCode = $this->getLanguageCode();
         $specials = $this->getSpecials();
         $pairedBaseChar = $this->getPairedBaseChar();
+        $languageCode = $this->getLanguageCode();
+        $data = [];
 
         foreach (WordDataProvider::PAIRED as $opening => $closing) {
             if (in_array($opening, $specials, true) &&

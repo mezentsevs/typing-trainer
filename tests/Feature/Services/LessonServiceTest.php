@@ -107,8 +107,8 @@ class LessonServiceTest extends TestCase
 
     private function assertTextContainsOnlyAllowedChars(string $text, string $availableChars): void
     {
-        $allowedChars = array_merge(mb_str_split($availableChars), [' ', "\n"]);
         $uniqueTextChars = array_unique(preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY));
+        $allowedChars = array_merge(mb_str_split($availableChars), [' ', "\n"]);
 
         foreach ($uniqueTextChars as $char) {
             $this->assertContains($char, $allowedChars, "Character '{$char}' is not allowed.");

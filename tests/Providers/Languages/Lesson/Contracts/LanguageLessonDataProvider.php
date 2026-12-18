@@ -25,12 +25,12 @@ abstract class LanguageLessonDataProvider
 
     public function provideData(): array
     {
-        $data = [];
-        $availableChars = '';
-        $languageCode = $this->getLanguageCode();
-        $chars = $this->getChars();
         $newCharsSequence = $this->getNewCharsSequence();
         $newCharsSequenceCount = count($newCharsSequence);
+        $chars = $this->getChars();
+        $languageCode = $this->getLanguageCode();
+        $availableChars = '';
+        $data = [];
 
         foreach ($newCharsSequence as $number => $newChars) {
             if ($availableChars !== $chars) {

@@ -14,6 +14,7 @@ export const getCurrentTypingUnit = (text: string, pos: number): TypingUnit | nu
         while (start > 0 && isSeparator(text[start - 1])) {
             start--;
         }
+
         while (end < text.length - 1 && isSeparator(text[end + 1])) {
             end++;
         }
@@ -23,6 +24,7 @@ export const getCurrentTypingUnit = (text: string, pos: number): TypingUnit | nu
         while (start > 0 && !isSeparator(text[start - 1])) {
             start--;
         }
+
         while (end < text.length - 1 && !isSeparator(text[end + 1])) {
             end++;
         }

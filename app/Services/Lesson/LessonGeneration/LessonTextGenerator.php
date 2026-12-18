@@ -36,6 +36,7 @@ class LessonTextGenerator
 
         $availableChars = mb_str_split($blueprint->availableChars, 1, self::ENCODING);
         $newChars = mb_str_split($blueprint->newChars, 1, self::ENCODING);
+
         while ($this->getResultLength() < $blueprint->length) {
             $separator = null;
 

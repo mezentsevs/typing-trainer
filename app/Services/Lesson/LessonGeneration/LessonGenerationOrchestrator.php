@@ -17,8 +17,8 @@ class LessonGenerationOrchestrator
         $this->purge($userId, $language);
 
         $lessonBlueprints = $this->lessonSequenceGenerator->generate($language, $lessonCount);
-
         $lessons = [];
+
         foreach ($lessonBlueprints as $blueprint) {
             $lessons[] = $this->lessonDataComposer->compose($blueprint, $userId);
         }

@@ -26,6 +26,7 @@ class LessonSequenceGenerator
         $unassignedChars = $introductionOrder;
         $availableChars = '';
         $result = [];
+
         for ($i = 0; $i < $lessonCount; $i++) {
             $lessonNumber = $i + 1;
             $remainingLessonCount = $lessonCount - $i;
