@@ -17,6 +17,7 @@ class TestGenerationOrchestrator
     {
         foreach ($this->strategies as $strategy) {
             $text = $strategy->retrieve($userId, $language, $genre);
+
             if ($text !== null) {
                 return $text;
             }
