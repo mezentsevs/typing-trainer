@@ -12,6 +12,8 @@ class LessonDataComposer
 
     public function compose(LessonBlueprint $blueprint, int $userId): array
     {
+        $now = now();
+
         return [
             'user_id' => $userId,
             'number' => $blueprint->number,
@@ -19,8 +21,8 @@ class LessonDataComposer
             'language' => $blueprint->language,
             'new_chars' => $blueprint->newChars,
             'text' => $this->lessonTextGenerator->generate($blueprint),
-            'created_at' => now(),
-            'updated_at' => now(),
+            'created_at' => $now,
+            'updated_at' => $now,
         ];
     }
 }
