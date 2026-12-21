@@ -228,7 +228,7 @@ class LoginTest extends TestCase
             ->assertStatusWithErrorAndMessage(
                 422,
                 'password',
-                'The password field must not be greater than 255 characters.',
+                'The password field must not be greater than ' . self::MAX_PASSWORD_LENGTH . ' characters.',
             );
     }
 

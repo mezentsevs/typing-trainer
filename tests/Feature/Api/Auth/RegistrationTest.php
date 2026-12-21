@@ -112,7 +112,11 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->withResponse($response)
-            ->assertStatusWithErrorAndMessage(422, 'name', 'The name field must not be greater than 255 characters.');
+            ->assertStatusWithErrorAndMessage(
+                422,
+                'name',
+                'The name field must not be greater than ' . self::MAX_USER_NAME_LENGTH . ' characters.',
+            );
     }
 
     #[DataProviderExternal(AuthDataProvider::class, 'provideValidUserNames')]
@@ -353,7 +357,11 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->withResponse($response)
-            ->assertStatusWithErrorAndMessage(422, 'password', 'The password field must be at least 8 characters.');
+            ->assertStatusWithErrorAndMessage(
+                422,
+                'password',
+                'The password field must be at least ' . self::MIN_PASSWORD_LENGTH . ' characters.',
+            );
     }
 
     public function testRegistrationWithValidLongPassword(): void
@@ -386,7 +394,7 @@ class RegistrationTest extends TestCase
             ->assertStatusWithErrorAndMessage(
                 422,
                 'password',
-                'The password field must not be greater than 255 characters.',
+                'The password field must not be greater than ' . self::MAX_PASSWORD_LENGTH . ' characters.',
             );
     }
 
