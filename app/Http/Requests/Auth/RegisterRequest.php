@@ -15,7 +15,7 @@ class RegisterRequest extends BaseRequest
     {
         return [
             'name' => 'bail|required|string|max:255|regex:/^[a-zA-Z \-0-9]+$/',
-            'email' => 'bail|required|string|email|max:255|unique:users',
+            'email' => 'bail|required|string|email|max:64|unique:users',
             'password' => 'bail|required|string|min:8|max:255|confirmed|regex:/^[!-~]+$/',
         ];
     }

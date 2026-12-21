@@ -221,7 +221,11 @@ class RegistrationTest extends TestCase
         ]);
 
         $this->withResponse($response)
-            ->assertStatusWithErrorAndMessage(422, 'email', 'The email field must not be greater than 255 characters.');
+            ->assertStatusWithErrorAndMessage(
+                422,
+                'email',
+                'The email field must not be greater than ' . self::MAX_EMAIL_LENGTH . ' characters.',
+            );
     }
 
     public function testRegistrationWithInvalidEmail(): void

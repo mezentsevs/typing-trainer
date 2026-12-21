@@ -37,7 +37,7 @@ trait WithAuthConstants
         'updated_at',
     ];
 
-    protected const int MAX_EMAIL_LENGTH = 255;
+    protected const int MAX_EMAIL_LENGTH = 64;
     protected const string EMAIL = 'test@example.com';
     protected const string EMAIL_WITH_SQL_INJECTION = "test'; DROP TABLE users;--@example.com";
     protected const string ANOTHER_EMAIL = 'another@example.com';
