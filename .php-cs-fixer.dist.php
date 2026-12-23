@@ -14,7 +14,7 @@ $finder = Finder::create()
 return new Config()
     ->setRules([
         '@PSR12' => true,
-        '@PHP84Migration' => true,
+        '@PHP85Migration' => true,
         'strict_param' => true,
         'array_syntax' => ['syntax' => 'short'],
         'declare_strict_types' => false,
@@ -41,4 +41,5 @@ return new Config()
     ])
     ->setFinder($finder)
     ->setRiskyAllowed(true)
-    ->setUsingCache(true);
+    ->setUsingCache(true)
+    ->setUnsupportedPhpVersionAllowed(true);
