@@ -14,7 +14,7 @@ $finder = Finder::create()
 return new Config()
     ->setRules([
         '@PSR12' => true,
-        '@PHP85Migration' => true,
+        '@PHP8x5Migration' => true,
         'strict_param' => true,
         'array_syntax' => ['syntax' => 'short'],
         'declare_strict_types' => false,
