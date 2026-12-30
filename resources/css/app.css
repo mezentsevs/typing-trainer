@@ -1,9 +1,18 @@
+@import 'tailwindcss';
 @import 'animation.css';
 @import 'input.css';
 @import 'scroll.css';
 @import 'selection.css';
 @import 'typing.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@config '../../tailwind.config.js';
+
+@layer base {
+    button,
+    [role='button'] {
+        cursor: pointer;
+    }
+}

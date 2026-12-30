@@ -1,11 +1,12 @@
 import babelParser from '@babel/eslint-parser';
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
+import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginImport from 'eslint-plugin-import';
 import eslintPluginPrettier from 'eslint-plugin-prettier';
 import eslintPluginPromise from 'eslint-plugin-promise';
 import eslintPluginVue from 'eslint-plugin-vue';
 import globals from 'globals';
+import tsParser from '@typescript-eslint/parser';
+import tsPlugin from '@typescript-eslint/eslint-plugin';
 import vueEslintParser from 'vue-eslint-parser';
 
 export default [
@@ -143,13 +144,6 @@ export default [
                     alwaysTryTypes: true,
                     project: './tsconfig.json',
                 },
-                alias: {
-                    map: [
-                        ['@', './resources/js'],
-                        ['~', './resources'],
-                    ],
-                    extensions: ['.ts', '.js', '.vue', '.json'],
-                },
             },
         },
     },
@@ -186,17 +180,12 @@ export default [
         },
         settings: {
             'import/resolver': {
-                alias: {
-                    map: [
-                        ['@', './resources/js'],
-                        ['~', './resources'],
-                    ],
-                    extensions: ['.js', '.vue', '.json'],
-                },
-                node: {
-                    extensions: ['.js', '.vue', '.json'],
+                typescript: {
+                    alwaysTryTypes: true,
+                    project: './tsconfig.json',
                 },
             },
         },
     },
+    eslintConfigPrettier,
 ];
